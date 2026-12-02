@@ -9,7 +9,7 @@
 
 ## AI 前沿每周关键词
 
-[浏览全部六期看板](ai-news/index.html)，或直接阅读[最新一期（11 月 14 日至 20 日）](ai-news-1114-1120/dashboard.html)。各期可按日期跳转到《AI 速递》条目，查看类别对比、Agent 相关度及来源。
+[浏览全部六期看板](ai-news/index.html)，或直接阅读[最新一期（11 月 14 日至 20 日）](ai-news/1114-1120/dashboard.html)。各期可按日期跳转到《AI 速递》条目，查看类别对比、Agent 相关度及来源。
 
 ## GPU 沙箱用户体验
 
@@ -42,6 +42,9 @@
 | 本地路径 | 内容说明 | 在线访问路径 |
 | --- | --- | --- |
 | `README.md` | 项目总览（本文件） | [在线查看](https://charles-yueyue831.github.io/agentruntime/) |
+| `Agent 沙箱/模板快照/E2B/e2b_template.py` | E2B Python 示例，演示构建模板、发布标签和创建沙箱 | [查看脚本](Agent%20%E6%B2%99%E7%AE%B1/%E6%A8%A1%E6%9D%BF%E5%BF%AB%E7%85%A7/E2B/e2b_template.py) |
+| `Agent 沙箱/治理专项/OSWorld/OSWorld产品化问题梳理.md` | OSWorld 桌面任务的九类问题、建设顺序与建议验收指标 | [阅读文档](Agent%20%E6%B2%99%E7%AE%B1/%E6%B2%BB%E7%90%86%E4%B8%93%E9%A1%B9/OSWorld/OSWorld%E4%BA%A7%E5%93%81%E5%8C%96%E9%97%AE%E9%A2%98%E6%A2%B3%E7%90%86.md) |
+| `ai-news/` | AI 前沿周刊总览与按日期归档的六期看板 | [浏览周刊](ai-news/index.html) |
 | `prototype/k8s/index.html` | K8s Atlas 交互学习原型：37 个知识节点、双视角解释、控制器对照、6 个场景实验与自测；自包含 HTML 源码 | [打开交互原型](https://charles-yueyue831.github.io/agentruntime/prototype/k8s/) |
 | `Agent 沙箱/计算与执行/envd 使用指南.html` | envd · 沙箱内管理守护进程（Guest Management Agent，把 SDK / 云侧管理请求转换为 Guest Linux 中的命令、进程、文件与健康检查操作） | [在线查看](https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E8%AE%A1%E7%AE%97%E4%B8%8E%E6%89%A7%E8%A1%8C/envd%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.html) |
 | `Agent 沙箱/存储/挂载路径覆盖.html` | 图解「为什么 Instance 可以覆盖 Tool 的 MountPath，却不等于绕过存储管控」（MountPath 是位置，StorageSource / ReadOnly 上限 / 路径规则才是边界） | [在线查看](https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E5%AD%98%E5%82%A8/%E6%8C%82%E8%BD%BD%E8%B7%AF%E5%BE%84%E8%A6%86%E7%9B%96.html) |

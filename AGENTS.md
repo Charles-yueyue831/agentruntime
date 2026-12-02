@@ -161,12 +161,20 @@
 
 | 125 | `prototype/k8s/index.html` | K8s Atlas 交互学习原型：37 个知识节点、第一性原理与矛盾分析、控制器对照、6 个教学实验及自测；自包含 HTML 源码 | https://charles-yueyue831.github.io/agentruntime/prototype/k8s/ |
 | 126 | `ai-news/index.html` | AI 前沿周刊 · 周刊总览 | https://charles-yueyue831.github.io/agentruntime/ai-news/index.html |
-| 127 | `ai-news-1114-1120/dashboard.html` | AI 前沿周刊 · 11 月 14 日至 20 日 | https://charles-yueyue831.github.io/agentruntime/ai-news-1114-1120/dashboard.html |
-| 128 | `ai-news-1109-1113/dashboard.html` | AI 前沿周刊 · 11 月 9 日至 13 日 | https://charles-yueyue831.github.io/agentruntime/ai-news-1109-1113/dashboard.html |
-| 129 | `ai-news-1102-1106/dashboard.html` | AI 前沿周刊 · 11 月 2 日至 6 日 | https://charles-yueyue831.github.io/agentruntime/ai-news-1102-1106/dashboard.html |
-| 130 | `ai-news-1026-1030/dashboard.html` | AI 前沿周刊 · 10 月 26 日至 30 日 | https://charles-yueyue831.github.io/agentruntime/ai-news-1026-1030/dashboard.html |
-| 131 | `ai-news-1019-1023/dashboard.html` | AI 前沿周刊 · 10 月 19 日至 23 日 | https://charles-yueyue831.github.io/agentruntime/ai-news-1019-1023/dashboard.html |
-| 132 | `ai-news-1012-1016/dashboard.html` | AI 前沿周刊 · 10 月 12 日至 16 日 | https://charles-yueyue831.github.io/agentruntime/ai-news-1012-1016/dashboard.html |
+| 127 | `ai-news/1114-1120/dashboard.html` | AI 前沿周刊 · 11 月 14 日至 20 日 | https://charles-yueyue831.github.io/agentruntime/ai-news/1114-1120/dashboard.html |
+| 128 | `ai-news/1109-1113/dashboard.html` | AI 前沿周刊 · 11 月 9 日至 13 日 | https://charles-yueyue831.github.io/agentruntime/ai-news/1109-1113/dashboard.html |
+| 129 | `ai-news/1102-1106/dashboard.html` | AI 前沿周刊 · 11 月 2 日至 6 日 | https://charles-yueyue831.github.io/agentruntime/ai-news/1102-1106/dashboard.html |
+| 130 | `ai-news/1026-1030/dashboard.html` | AI 前沿周刊 · 10 月 26 日至 30 日 | https://charles-yueyue831.github.io/agentruntime/ai-news/1026-1030/dashboard.html |
+| 131 | `ai-news/1019-1023/dashboard.html` | AI 前沿周刊 · 10 月 19 日至 23 日 | https://charles-yueyue831.github.io/agentruntime/ai-news/1019-1023/dashboard.html |
+| 132 | `ai-news/1012-1016/dashboard.html` | AI 前沿周刊 · 10 月 12 日至 16 日 | https://charles-yueyue831.github.io/agentruntime/ai-news/1012-1016/dashboard.html |
+| 133 | `Agent 沙箱/模板快照/E2B/e2b_template.py` | E2B 模板构建、标签发布与沙箱创建示例 | https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E6%A8%A1%E6%9D%BF%E5%BF%AB%E7%85%A7/E2B/e2b_template.py |
+| 134 | `ai-news-1012-1016/dashboard.html` | 跳转至 1012-1016 周刊归档页 | https://charles-yueyue831.github.io/agentruntime/ai-news-1012-1016/dashboard.html |
+| 135 | `ai-news-1019-1023/dashboard.html` | 跳转至 1019-1023 周刊归档页 | https://charles-yueyue831.github.io/agentruntime/ai-news-1019-1023/dashboard.html |
+| 136 | `ai-news-1026-1030/dashboard.html` | 跳转至 1026-1030 周刊归档页 | https://charles-yueyue831.github.io/agentruntime/ai-news-1026-1030/dashboard.html |
+| 137 | `ai-news-1102-1106/dashboard.html` | 跳转至 1102-1106 周刊归档页 | https://charles-yueyue831.github.io/agentruntime/ai-news-1102-1106/dashboard.html |
+| 138 | `ai-news-1109-1113/dashboard.html` | 跳转至 1109-1113 周刊归档页 | https://charles-yueyue831.github.io/agentruntime/ai-news-1109-1113/dashboard.html |
+| 139 | `ai-news-1114-1120/dashboard.html` | 跳转至 1114-1120 周刊归档页 | https://charles-yueyue831.github.io/agentruntime/ai-news-1114-1120/dashboard.html |
+| 140 | `Agent 沙箱/治理专项/OSWorld/OSWorld产品化问题梳理.md` | OSWorld 产品化问题分类、建议和验收指标 | https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E6%B2%BB%E7%90%86%E4%B8%93%E9%A1%B9/OSWorld/OSWorld%E4%BA%A7%E5%93%81%E5%8C%96%E9%97%AE%E9%A2%98%E6%A2%B3%E7%90%86.html |
 
 **访问路径生成规则**：任意新增文件，其在线访问路径 = `https://charles-yueyue831.github.io/agentruntime/` + 仓库内相对路径（空格 → `%20`，中文 → UTF-8 百分号编码）。
 
