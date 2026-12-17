@@ -169,6 +169,7 @@
 | 132 | `ai-news/1012-1016/dashboard.html` | AI 前沿周刊 · 10 月 12 日至 16 日 | https://charles-yueyue831.github.io/agentruntime/ai-news/1012-1016/dashboard.html |
 | 133 | `Agent 沙箱/模板快照/E2B/e2b_template.py` | E2B 模板构建、标签发布与沙箱创建示例 | https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E6%A8%A1%E6%9D%BF%E5%BF%AB%E7%85%A7/E2B/e2b_template.py |
 | 134 | `Agent 沙箱/治理专项/OSWorld/OSWorld产品化问题梳理.md` | OSWorld 产品化问题分类、建议和验收指标 | https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E6%B2%BB%E7%90%86%E4%B8%93%E9%A1%B9/OSWorld/OSWorld%E4%BA%A7%E5%93%81%E5%8C%96%E9%97%AE%E9%A2%98%E6%A2%B3%E7%90%86.html |
+| 135 | `index.html` | 站点首页 · 采集沙箱 DNS 日志并验证网络访问 | https://charles-yueyue831.github.io/agentruntime/ |
 
 **访问路径生成规则**：任意新增文件，其在线访问路径 = `https://charles-yueyue831.github.io/agentruntime/` + 仓库内相对路径（空格 → `%20`，中文 → UTF-8 百分号编码）。
 
