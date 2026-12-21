@@ -191,7 +191,7 @@
 
 - [存储挂载（腾讯云 Agent Runtime）](https://cloud.tencent.com/document/product/1814/132215)
 - [挂载文件系统 CFS](https://cloud.tencent.com/document/product/1814/129845)
-- License：[Apache License 2.0](LICENSE)
+- License：[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 
 ---
 
