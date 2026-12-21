@@ -140,17 +140,14 @@ button{
 <div class="page">
 
   <section class="hero">
-    <div class="tag">腾讯云 Agent 沙箱 · 存储挂载</div>
-    <h1>为什么 Instance 可以覆盖 Tool 的 MountPath，<br/>却不等于绕过 Tool 的存储管控？</h1>
-    <p class="sub">核心要区分：<span class="mark">“挂到哪里”</span> 和 <span class="mark">“挂的到底是什么、最多能有什么权限”</span>。</p>
+    <span class="topic">存储　 /　 StorageMount 与 MountOption</span>
+    <h1>实例能改挂载路径，哪些限制仍然生效？</h1>
+    <p>Instance 可以把同一份数据挂到另一个目录，但不能换掉 Tool 指定的存储来源，也不能扩大写权限。最终路径仍要通过平台校验。</p>
+    <div class="jump"><a href="#compare-mount">对比配置</a><a href="#limits">查看六项规则</a><a href="#quiz">做一道自测</a></div>
   </section>
 
-  <div class="big-idea">
-    MountPath 是“位置”；StorageSource / ReadOnly 上限 / 路径规则，才决定“边界”。
-  </div>
-
-  <section class="section">
-    <h2>① Instance 可以覆盖 Tool 的 MountPath</h2>
+  <section class="section" id="compare-mount">
+    <h2>① 对比 Tool 配置和实例请求</h2>
     <div class="rv-tools" role="group" aria-label="选择实例挂载条件" id="mountChoice">
       <button type="button" aria-pressed="true">更改挂载路径</button>
       <button type="button" aria-pressed="false">更换存储来源</button>
@@ -178,6 +175,7 @@ ReadOnly = true</div>
         <p>当前实例最终可以改成 <b>/workspace/input</b>。</p>
       </div>
     </div>
+    <div class="actionrow"><button data-details>查看字段与限制</button><a href="#limits">在规则表中定位</a></div>
   </section>
 
   <section class="section">
@@ -260,8 +258,8 @@ CFS:/datasets/user-a → /workspace/input</div>
     </div>
   </section>
 
-  <section class="section">
-    <h2>⑤ 一张表看清“能改什么、不能改什么”</h2>
+  <section class="section" id="limits">
+    <h2>⑤ 实例挂载的六项规则</h2>
     <div class="boundary">
       <div class="head">维度</div><div class="head">Instance 能否改变？</div><div class="head">含义</div>
 
@@ -275,7 +273,7 @@ CFS:/datasets/user-a → /workspace/input</div>
   </section>
 
   <section class="section">
-    <h2>⑥ 所以“Tool 的 MountPath”到底是什么性质？</h2>
+    <h2>⑥ Tool 的 MountPath 如何复用？</h2>
     <div class="grid3">
       <div class="card green">
         <div class="tag">正确</div>
@@ -296,34 +294,13 @@ CFS:/datasets/user-a → /workspace/input</div>
   </section>
 
   <section class="section">
-    <h2>⑦ 最关键的一张关系图</h2>
-    <div class="card orange">
-      <div class="code">Tool 管：
-“你可以使用哪份存储？”
-“最多能不能写？”
-“默认挂到哪里？”
-
-            │
-            ▼
-
-Instance 管：
-“这次实例要从哪个 SubPath 用？”
-“这次实例想把它放到容器里的哪里？”
-“这次是否进一步收紧为只读？”
-
-            │
-            ▼
-
-平台继续管：
-“最终路径是否合法？”
-
-            │
-            ▼
-
-最终：
-既保留 Tool 的资源边界，
-又允许 Instance 做运行时布局。</div>
-    </div>
+    <h2>⑦ 一次挂载如何确定最终配置？</h2>
+    <ol class="route">
+      <li><b>Tool 定义范围</b>指定可用存储、最大权限和默认挂载路径。</li>
+      <li><b>Instance 选择布局</b>引用已有名称，设置 SubPath 和挂载位置，可收紧为只读。</li>
+      <li><b>平台校验</b>检查最终路径是否合法。</li>
+      <li><b>最终配置</b>实例使用指定布局，保留 Tool 对来源与权限的限制。</li>
+    </ol>
   </section>
 
   <section class="section">
@@ -333,10 +310,11 @@ Instance 管：
     </div>
   </section>
 
-  <section class="quiz">
+  <section class="quiz" id="quiz">
     <h3>一分钟自测</h3>
     <p>Tool 定义：CFS=cfs-123、Path=/data、MountPath=/mnt/data、ReadOnly=true。Instance 能否把它改成 cfs-456 并设置 ReadOnly=false？</p>
-    <button onclick="document.getElementById('ans').style.display='block'">显示答案</button>
+    <div class="choice" id="answers"><button>可以</button><button>不可以</button></div>
+    <p role="status" id="feedback"></p>
     <div id="ans">
       <b>不能。</b>它最多可以覆盖本地 MountPath、追加 SubPath，但不能替换 StorageSource，也不能把 Tool 级只读放宽成可写。
     </div>
@@ -375,5 +353,7 @@ Instance 管：
   })
 })()
 </script>
+<link rel="stylesheet" href="../../review.css">
+<script src="../../review.js" data-guide="mount"></script>
 </body>
 </html>

@@ -8,10 +8,6 @@
       ['README 首页',''],['DNS 日志与网络访问','dns.html'],['envd 使用指南','Agent 沙箱/计算与执行/envd 使用指南.html'],
       ['挂载路径覆盖','Agent 沙箱/存储/挂载路径覆盖.html'],['E2B 模板脚本','Agent 沙箱/模板快照/E2B/e2b_template.py'],
       ['OSWorld 产品化','Agent 沙箱/治理专项/OSWorld/OSWorld产品化问题梳理.html']],
-    '原型与录像':[
-      ['GPU 沙箱体验','prototype/gpu/'],['GPU 体验报告','prototype/gpu/体验报告.html'],
-      ['镜像预热演示','prototype/preheat/'],['镜像预热原型','prototype/snapshot/src/cases/template-snapshot/image-center/preheat.html'],
-      ['模板快照原型','prototype/snapshot/?tab=template'],['模板快照录像','prototype/snapshot/demo.mp4'],['K8s 交互学习','prototype/k8s/']],
     '产品方法':[['产品概念词典','产品经理/产品经理黑话.html'],['用户旅程图','产品经理/用户旅程图.html'],['问题性质判断','产品能力/问题性质.html'],['仓库说明','AGENTS.html']],
     'AI 前沿周刊':[['全部周刊','ai-news/'],...['1114-1120','1109-1113','1102-1106','1026-1030','1019-1023','1012-1016'].map(date=>[date.replace(/(\d\d)(\d\d)/g,(_,m,d)=>m+' 月 '+Number(d)+' 日').replace('-',' – '),'ai-news/'+date+'/dashboard.html'])]
   }

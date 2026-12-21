@@ -174,6 +174,8 @@
 | 137 | `reading.js` | 全站导航、章节定位与资料检索 | https://charles-yueyue831.github.io/agentruntime/reading.js |
 | 138 | `reading.css` | 阅读样式、响应式布局与动效 | https://charles-yueyue831.github.io/agentruntime/reading.css |
 | 139 | `_layouts/default.html` | Markdown 阅读模板 | 仅构建使用 |
+| 140 | `review.css` | envd、挂载与 OSWorld 专题阅读样式 | https://charles-yueyue831.github.io/agentruntime/review.css |
+| 141 | `review.js` | 专题条件切换、详情与本地核对进度 | https://charles-yueyue831.github.io/agentruntime/review.js |
 
 **访问路径生成规则**：任意新增文件，其在线访问路径 = `https://charles-yueyue831.github.io/agentruntime/` + 仓库内相对路径（空格 → `%20`，中文 → UTF-8 百分号编码）。
 

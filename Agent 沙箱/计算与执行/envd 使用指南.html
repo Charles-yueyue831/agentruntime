@@ -381,22 +381,18 @@
 <link rel="stylesheet" href="../../reading.css"><script src="../../reading.js"></script>
 <header class="hero">
   <div class="wrap">
-    <span class="kicker">Agent Sandbox · Guest Runtime</span>
-    <h1><span class="mark">envd</span></h1>
-    <div class="subtitle">
-      沙箱内部的 <strong>管理守护进程 / Guest Management Agent</strong>：<br/>
-      把 SDK 和云侧的管理请求转换为 Guest Linux 中的 <b>命令、进程、文件与健康检查</b>操作。
-    </div>
-    <div class="chips">
-      <span class="chip">📍 运行在 Sandbox 内</span>
-      <span class="chip">🔌 默认管理端口 49983</span>
-      <span class="chip">⌨️ commands / process</span>
-      <span class="chip">📁 filesystem</span>
-      <span class="chip">❤️ /health</span>
-      <span class="chip">🔐 用户 / UID / GID / Token</span>
-    </div>
+    <span class="topic">计算与执行　 /　 Guest Management Agent</span>
+    <h1>envd 如何在沙箱内执行命令？</h1>
+    <p>业务端口能访问，SDK 命令却可能失败。先检查沙箱内的管理进程 envd 和 49983 端口，再核对命令使用的身份、工作目录和环境变量。</p>
+    <div class="jump"><a href="#debug">排查启动与命令故障</a><a href="#flow">跟踪一次请求</a><a href="#versions">比较腾讯版差异</a></div>
   </div>
 </header>
+<section class="workbench" id="diagnose" aria-label="按现象排查">
+  <div class="rubric">按现象排查</div>
+  <div class="choice" id="symptoms"></div>
+  <div id="diagnosis" aria-live="polite"></div>
+  <div class="actionrow"><button data-details>查看优先检查项</button><a href="#debug">全部 12 项检查</a></div>
+</section>
 
 <nav>
   <div class="wrap inner">
@@ -661,7 +657,7 @@
 <section id="versions">
   <div class="wrap">
     <h2 class="section-title"><span class="num">6</span>腾讯修改版：v0.2.11 vs v0.5.14</h2>
-    <p class="section-note">以下差异以你上传的《envd 使用指南》为基准，不用 upstream 新版行为反向覆盖腾讯版文档。</p>
+    <p class="section-note">以下差异以《envd 使用指南》中的腾讯修改版为准。上游版本的行为可能不同。</p>
 
     <div class="compare">
       <div class="card version">
@@ -765,7 +761,7 @@
 
 <section id="flow">
   <div class="wrap">
-    <h2 class="section-title"><span class="num">10</span>一条 commands.run() 到底经历什么？</h2>
+    <h2 class="section-title"><span class="num">10</span>commands.run() 的执行过程</h2>
     <div class="flow">
       <div class="step"><span class="snum">1</span><strong>Agent</strong><br><small>提出执行请求</small></div>
       <div class="step"><span class="snum">2</span><strong>SDK</strong><br><small>commands.run()</small></div>
@@ -898,5 +894,7 @@
   show(0)
 })();
 </script>
+<link rel="stylesheet" href="../../review.css">
+<script src="../../review.js" data-guide="envd"></script>
 </body>
 </html>
