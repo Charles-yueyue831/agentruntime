@@ -5,7 +5,7 @@
   if (window !== top && rel.endsWith('preheat.html')) return
   const groups = {
     '沙箱实践':[
-      ['README 首页',''],['DNS 日志与网络访问','dns.html'],['envd 使用指南','Agent 沙箱/计算与执行/envd 使用指南.html'],
+      ['README 首页',''],['SSH 远程登录沙箱实例','ssh.html'],['DNS 日志与网络访问','dns.html'],['envd 使用指南','Agent 沙箱/计算与执行/envd 使用指南.html'],
       ['挂载路径覆盖','Agent 沙箱/存储/挂载路径覆盖.html'],['E2B 模板脚本','Agent 沙箱/模板快照/E2B/e2b_template.py'],
       ['OSWorld 产品化','Agent 沙箱/治理专项/OSWorld/OSWorld产品化问题梳理.html']],
     '产品方法':[['产品概念词典','产品经理/产品经理黑话.html'],['用户旅程图','产品经理/用户旅程图.html'],['问题性质判断','产品能力/问题性质.html'],['仓库说明','AGENTS.html']],
@@ -387,8 +387,8 @@
   function setupIndex(){
     const table=document.querySelector('.paper table')
     if(!table)return
-    const labels=['README 首页','DNS 日志与网络访问','E2B 模板脚本','OSWorld 产品化','AI 前沿周刊','K8s Atlas','envd 使用指南','挂载路径覆盖','产品概念词典','用户旅程图','问题性质判断','GPU 沙箱体验','镜像预热演示','模板快照']
-    const paths=["README.md", "dns.html", "Agent 沙箱/模板快照/E2B/e2b_template.py", "Agent 沙箱/治理专项/OSWorld/OSWorld产品化问题梳理.md", "ai-news/", "prototype/k8s/index.html", "Agent 沙箱/计算与执行/envd 使用指南.html", "Agent 沙箱/存储/挂载路径覆盖.html", "产品经理/产品经理黑话.html", "产品经理/用户旅程图.html", "产品能力/问题性质.html", "prototype/gpu/", "prototype/preheat/", "prototype/snapshot/"]
+    const labels=['README 首页','SSH 远程登录沙箱实例','DNS 日志与网络访问','E2B 模板脚本','OSWorld 产品化','AI 前沿周刊','K8s Atlas','envd 使用指南','挂载路径覆盖','产品概念词典','用户旅程图','问题性质判断','GPU 沙箱体验','镜像预热演示','模板快照']
+    const paths=["README.md", "ssh.html", "dns.html", "Agent 沙箱/模板快照/E2B/e2b_template.py", "Agent 沙箱/治理专项/OSWorld/OSWorld产品化问题梳理.md", "ai-news/", "prototype/k8s/index.html", "Agent 沙箱/计算与执行/envd 使用指南.html", "Agent 沙箱/存储/挂载路径覆盖.html", "产品经理/产品经理黑话.html", "产品经理/用户旅程图.html", "产品能力/问题性质.html", "prototype/gpu/", "prototype/preheat/", "prototype/snapshot/"]
     const labelsByPath=new Map(paths.map((path,i)=>[path,labels[i]]))
     const rows=[...table.tBodies[0].rows]
     table.className='library'

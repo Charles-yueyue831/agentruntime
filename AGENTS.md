@@ -176,6 +176,8 @@
 | 139 | `_layouts/default.html` | Markdown 阅读模板 | 仅构建使用 |
 | 140 | `review.css` | envd、挂载与 OSWorld 专题阅读样式 | https://charles-yueyue831.github.io/agentruntime/review.css |
 | 141 | `review.js` | 专题条件切换、详情与本地核对进度 | https://charles-yueyue831.github.io/agentruntime/review.js |
+| 142 | `ssh.html` | SSH 远程登录沙箱实例 | https://charles-yueyue831.github.io/agentruntime/ssh.html |
+| 143 | `sandbox-ssh.zip` | SSH 登录脚本、WebSocket 代理与配置模板 | https://charles-yueyue831.github.io/agentruntime/sandbox-ssh.zip |
 
 **访问路径生成规则**：任意新增文件，其在线访问路径 = `https://charles-yueyue831.github.io/agentruntime/` + 仓库内相对路径（空格 → `%20`，中文 → UTF-8 百分号编码）。
 

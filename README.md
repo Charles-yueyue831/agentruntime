@@ -10,7 +10,7 @@
 
 ## 沙箱实践指南
 
-[采集沙箱 DNS 日志并验证网络访问](dns.html) · [envd 使用指南](Agent%20沙箱/计算与执行/envd%20使用指南.html) · [挂载路径覆盖](Agent%20沙箱/存储/挂载路径覆盖.html)
+[SSH 远程登录沙箱实例](ssh.html) · [采集沙箱 DNS 日志并验证网络访问](dns.html) · [envd 使用指南](Agent%20沙箱/计算与执行/envd%20使用指南.html) · [挂载路径覆盖](Agent%20沙箱/存储/挂载路径覆盖.html)
 
 ## AI 前沿每周关键词
 
@@ -47,6 +47,7 @@
 | 本地路径 | 内容说明 | 在线访问路径 |
 | --- | --- | --- |
 | `README.md` | 项目总览（本文件） | [在线查看](https://charles-yueyue831.github.io/agentruntime/) |
+| `ssh.html` | 用实例 Token 连接 WebSocket 网关，用 SSH 密钥登录并核对用户和工作目录 | [SSH 远程登录沙箱实例](ssh.html) |
 | `dns.html` | 采集 DNS 日志，对照域名解析结果和 HTTPS 响应 | [阅读指南](dns.html) |
 | `Agent 沙箱/模板快照/E2B/e2b_template.py` | E2B Python 示例，演示构建模板、发布标签和创建沙箱 | [查看脚本](Agent%20%E6%B2%99%E7%AE%B1/%E6%A8%A1%E6%9D%BF%E5%BF%AB%E7%85%A7/E2B/e2b_template.py) |
 | `Agent 沙箱/治理专项/OSWorld/OSWorld产品化问题梳理.md` | OSWorld 桌面任务的九类问题、建设顺序与建议验收指标 | [阅读文档](https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E6%B2%BB%E7%90%86%E4%B8%93%E9%A1%B9/OSWorld/OSWorld%E4%BA%A7%E5%93%81%E5%8C%96%E9%97%AE%E9%A2%98%E6%A2%B3%E7%90%86.html) |

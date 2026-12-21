@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSH 远程登录沙箱实例 · Agent Runtime</title>
+<link rel="stylesheet" href="reading.css">
+<style>
+.reader .paper{max-width:960px}.reader pre{border-radius:7px;background:#10264a;color:#eff6ff;line-height:1.8;font-size:14px}
+.reader pre code{background:transparent;color:inherit;padding:0}
+.reader a.zip{display:inline-block;padding:9px 18px;color:white;background:#175acc;border-radius:6px;text-decoration:none}
+.route{display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;background:#eff6ff;color:#164186;padding:20px 10px;gap:10px;border-radius:8px;margin:22px 0}
+.route span{text-align:center;font-size:13px}.route b{display:block;font-size:16px}
+@media(max-width:680px){.route{flex-direction:column}.route i{transform:rotate(90deg)}}
+</style></head>
+<body class="reader"><script src="reading.js"></script>
+<main class="paper">
+<h1>SSH 远程登录沙箱实例</h1>
+<p>在 macOS 或 Linux 终端中，通过 WebSocket 网关登录广州地域的常驻沙箱。下面沿用示例镜像的配置，要求实例已启用 SSH，且网关能通过 <code>8022</code> 端口的 <code>/ssh</code> 路径转发 SSH 流量。只提供 HTTP 服务的基础镜像不能直接使用本例。</p>
+<div class="route"><span><b>本机终端</b>OpenSSH 和 Python 代理</span><i aria-hidden="true">→</i><span><b>广州 WebSocket 网关</b>校验实例 Token</span><i aria-hidden="true">→</i><span><b>沙箱实例</b>以 sandbox 用户登录</span></div>
+<h2 id="prepare">1. 准备本机环境</h2>
+<p>准备 Bash、OpenSSH、unzip 和 Python 3.11 或更新版本。下载包包含登录脚本、WebSocket 代理和配置模板。解压后，在独立的 Python 环境中安装依赖。</p>
+<a class="zip" href="sandbox-ssh.zip" download>下载 SSH 登录包（ZIP）</a>
+<pre><code>unzip sandbox-ssh.zip
+cd sandbox-ssh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install 'websockets==17.0.1'</code></pre>
+<h2 id="config">2. 指定实例和密钥</h2>
+<p>打开 <code>instances.json</code>，只修改要用的那一项。以下以 <code>mounted</code> 为例。四个名称对应不同的 <a href="Agent%20沙箱/计算与执行/envd%20使用指南.html">envd 部署方式</a>，登录流程相同。</p>
+<ul><li><code>mounted</code> 只读挂载，<code>pid1</code> 主进程，<code>child</code> 子进程，<code>plain</code> 未运行 envd。</li>
+<li>将 <code>INSTANCE_ID</code> 替换为目标实例 ID。请使用实例 ID，别填工具 ID。</li>
+<li>向实例管理员核实 SSH 主机公钥。保留 <code>ssh-ed25519</code> 和一个空格，将 <code>HOST_PUBLIC_KEY</code> 替换为公钥的 Base64 部分，不带备注。该公钥用来确认连到的实例身份。</li></ul>
+<p>将下面的路径换成自己的私钥路径。对应的用户公钥必须已获实例内 <code>sandbox</code> 账户授权。私钥留在本机，配置文件中无需填写私钥或 Token。</p>
+<pre><code>export AGS_SSH_KEY="$HOME/.ssh/id_ed25519"</code></pre>
+<h2 id="login">3. 登录并验证身份</h2>
+<p>在同一终端运行以下命令。若配置的是其他条目，将 <code>mounted</code> 换成对应名称。脚本会读取已有的 <code>AGS_SSH_TOKEN</code>，下面先清除旧值，再按提示输入目标实例的 Token，输入时不会回显。</p>
+<pre><code>unset AGS_SSH_TOKEN
+bash login.sh --persistent mounted</code></pre>
+<p>登录后，在沙箱终端执行以下命令。</p>
+<pre><code>id -un
+pwd</code></pre>
+<p>示例实例应分别返回 <code>sandbox</code> 和 <code>/home/sandbox</code>。检查完毕后输入 <code>exit</code> 返回本机。</p>
+<h2 id="errors">连接失败时检查什么</h2>
+<ul><li><strong>HTTP 401 或 403</strong>　401 时核对 Token 是否过期或属于其他实例。403 时核对访问授权。</li>
+<li><strong>HTTP 404、502 或 503</strong>　先检查实例 ID、地域和运行状态，再确认 8022 端口的 WebSocket 服务与后端 SSH 服务已就绪。</li>
+<li><strong>Host key verification failed</strong>　停止连接，向管理员核实实例是否重建及当前主机公钥。保留严格校验。</li>
+<li><strong>Permission denied (publickey)</strong>　检查本机私钥路径，以及实例内 sandbox 用户是否已授权对应公钥。</li></ul>
+<a href="./">返回 README 首页</a>
+</main></body></html>
