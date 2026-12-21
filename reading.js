@@ -23,14 +23,26 @@
   const root=host.attachShadow({mode:'open'})
   root.innerHTML=`<style>
   *{box-sizing:border-box}nav{font:14px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#334155;text-align:left;letter-spacing:normal}
-  .bar{height:54px;display:flex;align-items:center;gap:18px;padding:0 24px}
+  .bar{height:54px;display:grid;grid-template-columns:188px minmax(0,1fr) auto minmax(0,220px) 94px;align-items:center;gap:14px;padding:0 24px}
+  .bar button{height:38px;line-height:22px;padding:8px;white-space:nowrap}
+  .bar .print{grid-column:3;grid-row:1}
+  .bar .toc{grid-column:4;grid-row:1;max-width:none;text-align:right}
+  .bar .menu{grid-column:5;grid-row:1;width:100%;margin:0}
+  .bar .here{grid-column:2;grid-row:1}
+  .grid a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;scroll-margin-top:68px}
+  .grid a[aria-current]::after{content:" · 当前";font-size:12px;opacity:.87}
+  #all{overflow-anchor:none;scroll-behavior:auto;scrollbar-gutter:stable}
+  .panel{scroll-behavior:auto}
+  .grid a:active,.chapters a:active{background:#dceaff}
+  .bar .menu[aria-expanded=false]::after{content:" ☰";font-size:12px}
+  .bar .menu[aria-expanded=true]::after{content:" ‹";font-size:14px}
   a,button,input{font:inherit;color:inherit;text-decoration:none;border:0;background:none;border-radius:6px;padding:8px 10px}
   button,a{cursor:pointer;transition:background .16s,color .16s}
   a:hover,button:hover,.active{background:#edf4ff;color:#164dae}
   :focus-visible{outline:3px solid #60a5fa;outline-offset:-2px}
   .logo{display:flex;align-items:center;gap:10px;color:#10264a;font-size:17px;font-weight:750;padding-left:0;white-space:nowrap;min-width:188px}
   .here{font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;border-left:1px solid #cfdbec;padding-left:18px}
-  .menu{margin-left:auto;color:#174ca4;font-weight:600;white-space:nowrap;background:#eff6ff}
+  .menu{color:#174ca4;font-weight:600;white-space:nowrap;background:#eff6ff}
   .toc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:28%;color:#345079}
   .panel{position:fixed;background:white;border:1px solid #d7e4f7;box-shadow:0 14px 32px #0e33621c;overflow:auto;overscroll-behavior:contain}
   #all{inset:54px auto 0 0;width:min(326px,90vw);padding:0 14px 16px}
@@ -45,13 +57,13 @@
   strong{display:block;color:#526b8d;font-size:13px;padding:10px 10px 5px}
   [aria-current=page]{background:#163c79!important;color:white!important}
   .chapters{padding:12px}
-  .active{box-shadow:inset 3px 0 #2469db;font-weight:600}
+  .active{box-shadow:inset 3px 0 #2469db}
   i{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#2469db;transform:scaleX(0);transform-origin:left}
-  @media(max-width:760px){.bar{gap:4px;padding:0 10px}.logo{min-width:0}.logo span{display:none}.here{padding-left:10px}.toc{max-width:26%}a,button{padding:9px 6px}}
+  @media(max-width:760px){.bar{grid-template-columns:30px minmax(0,1fr) auto 86px 82px;gap:3px;padding:0 8px}.bar button{padding:6px 3px;font-size:13px}.bar .toc{text-align:center}.bar .here{padding-left:6px;font-size:13px}.logo{min-width:0}.logo span{display:none}.here{padding-left:10px}.toc{max-width:26%}a,button{padding:9px 6px}}
   @media(prefers-reduced-motion:no-preference){
-    #all:not([hidden]){animation:slide .22s ease-out}
+    .overlay #all:not([hidden]){animation:appear .14s ease-out}
     #sections:not([hidden]){animation:drop .16s ease-out}
-    @keyframes slide{from{opacity:.4;transform:translateX(-32px)}}
+    @keyframes appear{from{opacity:.45}}
     @keyframes drop{from{opacity:.4;transform:translateY(-8px)}}
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -74,14 +86,34 @@
       const a=document.createElement('a')
       a.href=new URL(item[1],base)
       a.textContent=item[0]
-      if(item===current){a.setAttribute('aria-current','page');a.textContent+=' · 当前'}
+      if(item===current)a.setAttribute('aria-current','page')
       col.append(a)
     }
     get('.grid').append(col)
   }
   const all=get('#all'),menu=get('.menu'),search=get('input')
   const wide=matchMedia('(min-width:1280px)')
-  const canDock=document.body.matches('.reader,.notes,.movie,.journal')
+  // Preserve a clicked row's position across full document navigations.
+  const key='runtime.nav.v1:'+base.pathname
+  let expanded=true, restored=null
+  try{
+    expanded=sessionStorage.getItem(key+'.dock')!=='closed'
+    const navType=performance.getEntriesByType('navigation')[0]?.type
+    const savedKey=['back_forward','reload'].includes(navType)?key+'.page:'+location.pathname:key+'.link'
+    const last=JSON.parse(sessionStorage.getItem(savedKey))
+    sessionStorage.removeItem(key+'.link')
+    if(last?.path===location.pathname&&last.wide===wide.matches)restored=last
+  }catch{}
+  let offset=restored?.top??null
+  function remember(a,storageKey=key+'.link'){
+    const target=new URL(a.href)
+    if(target.origin!==location.origin||!target.pathname.startsWith(base.pathname))return
+    try{
+      sessionStorage.setItem(storageKey,JSON.stringify({
+        path:target.pathname,top:all.hidden?offset:all.scrollTop,wide:wide.matches,query:search.value
+      }))
+    }catch{}
+  }
   let opened,docked=false
 
   function filter(){
@@ -94,20 +126,34 @@
       group.hidden=!group.querySelector('a:not([hidden])')
     }
     get('[role=status]').hidden=!!get('.grid div:not([hidden])')
+    offset=0
     all.scrollTop=0
+  }
+  if(restored?.query){
+    search.value=restored.query
+    filter()
+    offset=restored.top
   }
   search.oninput=filter
   search.onkeydown=e=>{
-    if(e.key==='Enter')get('.grid a:not([hidden])')?.click()
+    if(e.key==='Enter'&&!e.isComposing)get('.grid a:not([hidden])')?.click()
   }
   function reveal(panel){
     const selected=panel.querySelector('.active,a[aria-current]')
-    panel.scrollTop=0
-    if(selected&&selected.offsetTop+selected.offsetHeight>panel.clientHeight)
-      panel.scrollTop=Math.max(0,selected.offsetTop-panel.clientHeight/2)
+    if(panel===all&&offset!==null){
+      panel.scrollTop=offset
+      return
+    }
+    if(!selected)return
+    const top=selected.offsetTop
+    const inset=panel===all?get('.search').offsetHeight:0
+    if(top<panel.scrollTop+inset)panel.scrollTop=top-inset
+    else if(top+selected.offsetHeight>panel.scrollTop+panel.clientHeight)
+      panel.scrollTop=top+selected.offsetHeight-panel.clientHeight+8
   }
   function close(){
     if(!opened)return
+    if(opened===menu)offset=all.scrollTop
     get('#'+opened.getAttribute('aria-controls')).hidden=true
     opened.setAttribute('aria-expanded','false')
     opened=null
@@ -115,6 +161,7 @@
   }
   function dock(show){
     close()
+    if(docked)offset=all.scrollTop
     docked=show
     document.body.classList.toggle('review-rail',show)
     get('nav').classList.toggle('dock',show)
@@ -123,10 +170,15 @@
     all.hidden=!show
     if(show)reveal(all)
   }
-  wide.onchange=()=>dock(wide.matches&&canDock)
-  dock(wide.matches&&canDock)
+  wide.onchange=()=>dock(wide.matches&&expanded)
+  dock(wide.matches&&expanded)
   root.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
-    if(btn===menu&&canDock&&wide.matches){dock(!docked);return}
+    if(btn===menu&&wide.matches){
+      expanded=!docked
+      try{sessionStorage.setItem(key+'.dock',expanded?'open':'closed')}catch{}
+      dock(expanded)
+      return
+    }
     const toggle=opened!==btn
     close()
     if(!toggle)return
@@ -138,7 +190,25 @@
     reveal(panel)
     if(btn.matches(':focus-visible'))(panel===all?search:panel.querySelector('.active,a'))?.focus({preventScroll:true})
   })
-  root.addEventListener('click',e=>{if(e.target.closest('a')||e.target===get('nav'))close()})
+  root.addEventListener('click',e=>{
+    const link=e.target.closest('a')
+    if(link&&all.contains(link)&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+      if(link.getAttribute('aria-current')==='page'&&(!link.search||link.search===location.search)){
+        e.preventDefault()
+        if(!docked){close();menu.focus({preventScroll:true})}
+        return
+      }
+      remember(link)
+    }
+    if(link||e.target===get('nav'))close()
+  })
+  addEventListener('pagehide',()=>remember(location,key+'.page:'+location.pathname))
+  addEventListener('pageshow',e=>{
+    if(e.persisted){
+      try{expanded=sessionStorage.getItem(key+'.dock')!=='closed'}catch{}
+      if(docked!==(wide.matches&&expanded))dock(wide.matches&&expanded)
+    }
+  })
   for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{
     if(e.target!==host)close()
   })
@@ -156,9 +226,10 @@
       }
     })
     document.querySelectorAll('.rv-response').forEach(el=>pulse.observe(el,{childList:true}))
-    if(rel==='prototype/gpu/')get('.here').textContent='GPU 沙箱录像'
+
     if(rel==='dns.html'){
       const printBtn=document.createElement('button')
+      printBtn.className='print'
       printBtn.textContent='打印'
       printBtn.onclick=()=>window.print()
       get('.bar').append(printBtn)
@@ -250,9 +321,12 @@
       links[index]?.setAttribute('aria-current','location')
       links[index]?.classList.add('active')
       previous=index
-      toc.textContent=(links[index]?.textContent||'本页章节')+' ⌄'
+      const label=links[index]?.textContent||'本页章节'
+      toc.title=label
+      toc.textContent=(innerWidth<=760?'本页章节':label)+' ⌄'
     }
     function schedule(){if(!waiting){waiting=true;requestAnimationFrame(update)}}
+    addEventListener('resize',()=>{previous=-2;schedule()})
     addEventListener('scroll',schedule,{passive:true})
     new ResizeObserver(schedule).observe(document.body)
     update()
