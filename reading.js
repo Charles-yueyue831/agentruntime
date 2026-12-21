@@ -44,6 +44,13 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   </style><nav aria-label="学习资料"><div class="bar"><a class="logo" aria-label="README 首页"><svg width="26" height="28" viewBox="0 0 26 28" fill="none" stroke="#1e40af" stroke-width="2" stroke-linejoin="round"><path d="M13 2 24 8v12l-11 6-11-6V8Z" fill="#eff6ff"/><path d="m2 8 11 6 11-6M13 14v12M8 5l11 6v6"/></svg><span>Agent Runtime</span></a><span class="here"></span><button class="menu" aria-controls="all" aria-expanded="false">全部资料 ⌄</button><button hidden class="toc" aria-controls="sections" aria-expanded="false" aria-label="本页章节">本页章节 ⌄</button></div><div class="panel" id="all" hidden><div class="grid"></div></div><div class="panel" id="sections" hidden><div class="chapters"></div></div><i></i></nav>`
   const get=s=>root.querySelector(s)
+  if(!document.querySelector('link[rel~="icon"]')){
+    const icon=document.createElement('link')
+    icon.rel='icon'
+    const svg=new XMLSerializer().serializeToString(get('.logo svg'))
+    icon.href='data:image/svg+xml,'+encodeURIComponent(svg)
+    document.head.append(icon)
+  }
   get('.logo').href=base
   get('.here').textContent=current?.[0]||document.title.split(' · ')[0]
   for(const [name,links] of Object.entries(groups)){
@@ -75,6 +82,7 @@
       const panel=get('#'+btn.getAttribute('aria-controls'))
       panel.hidden=false
       const selected=panel.querySelector('.active,a[aria-current]')
+      if(btn.matches(':focus-visible'))(selected||panel.querySelector('a'))?.focus({preventScroll:true})
       panel.scrollTop=selected?Math.max(0,selected.offsetTop-panel.clientHeight/2):0
     }
   })
