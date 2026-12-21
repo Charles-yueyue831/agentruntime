@@ -13,6 +13,7 @@
   }
   const entries=Object.values(groups).flat()
   const current=entries.find(([,url])=>url.split('?')[0]===rel)
+  const sandboxOnly=groups['沙箱实践'].includes(current)
   const host=document.createElement('div')
   host.id='runtime-bar'
   script.before(host)
@@ -75,7 +76,7 @@
   get('.logo').href=base
   get('.here').textContent=current?.[0]||document.title.split(' · ')[0]
   for(const [name,links] of Object.entries(groups)){
-    if(rel==='' && ['产品方法','AI 前沿周刊'].includes(name))continue
+    if(sandboxOnly && name!=='沙箱实践')continue
     const col=document.createElement('div')
     col.append(document.createElement('strong'))
     col.firstChild.textContent=name
