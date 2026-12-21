@@ -293,19 +293,6 @@
     })
     toc.hidden=links.length<2
     const line=get('i')
-    if(!rel){
-      const shortcuts=document.createElement('div')
-      shortcuts.className='review-shortcuts'
-      for(const [label,key] of [['查询资料','内容结构'],['沙箱实践','沙箱实践指南'],['操作录像','GPU 沙箱用户体验'],['K8s 实验','K8s 交互学习原型']]){
-        const h=heads.find(h=>h.textContent.includes(key))
-        if(!h)continue
-        const jump=document.createElement('a')
-        jump.textContent=label
-        jump.href='#'+encodeURIComponent(h.id)
-        shortcuts.append(jump)
-      }
-      document.querySelector('.paper h1')?.after(shortcuts)
-    }
     let previous=-2,waiting=false
     function update(){
       waiting=false
@@ -387,20 +374,35 @@
   function setupIndex(){
     const table=document.querySelector('.paper table')
     if(!table)return
-    const labels=['README 首页','SSH 远程登录沙箱实例','DNS 日志与网络访问','E2B 模板脚本','OSWorld 产品化','AI 前沿周刊','K8s Atlas','envd 使用指南','挂载路径覆盖','产品概念词典','用户旅程图','问题性质判断','GPU 沙箱体验','镜像预热演示','模板快照']
-    const paths=["README.md", "ssh.html", "dns.html", "Agent 沙箱/模板快照/E2B/e2b_template.py", "Agent 沙箱/治理专项/OSWorld/OSWorld产品化问题梳理.md", "ai-news/", "prototype/k8s/index.html", "Agent 沙箱/计算与执行/envd 使用指南.html", "Agent 沙箱/存储/挂载路径覆盖.html", "产品经理/产品经理黑话.html", "产品经理/用户旅程图.html", "产品能力/问题性质.html", "prototype/gpu/", "prototype/preheat/", "prototype/snapshot/"]
-    const labelsByPath=new Map(paths.map((path,i)=>[path,labels[i]]))
-    const rows=[...table.tBodies[0].rows]
-    table.className='library'
-    table.rows[0].cells[0].textContent='资料与路径'
-    rows.forEach(row=>{
-      const cell=row.cells[0],path=cell.textContent.trim()
+    const body=table.tBodies[0]
+    const source=new Map([...body.rows].map(row=>[
+      new URL(row.querySelector('a').href).pathname,row
+    ]))
+    // The visible menu defines the homepage order, labels and destinations.
+    const rows=[...all.querySelectorAll('.grid a')].map(link=>{
+      const row=source.get(link.pathname)||document.createElement('tr')
+      if(!row.cells.length){
+        row.insertCell()
+        row.insertCell().textContent=link.textContent
+        row.insertCell().append(document.createElement('a'))
+      }
       const title=document.createElement('a')
       title.className='resource'
-      title.href=row.cells[2].querySelector('a')?.href||base
-      title.textContent=labelsByPath.get(path)||path
-      cell.prepend(title)
+      title.href=link.href
+      title.textContent=link.textContent
+      row.cells[0].prepend(title)
+      const action=row.cells[2].querySelector('a')
+      action.href=link.href
+      if(link.pathname===base.pathname){
+        row.cells[1].textContent='沙箱实践指南、脚本和产品化资料索引。'
+        action.textContent='当前页'
+      }else if(action.textContent===link.textContent)action.textContent='阅读指南'
+      return row
     })
+    body.replaceChildren(...rows)
+    table.className='library'
+    table.rows[0].cells[0].textContent='资料与路径'
+    table.rows[0].cells[2].textContent='访问'
     const tools=document.createElement('div')
     tools.className='lookup'
     tools.innerHTML='<input type="search" aria-label="搜索资料" placeholder="搜索资料、说明或文件路径"><span role="status"></span>'
