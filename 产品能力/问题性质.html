@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>问题性质判断 · 四问归类法（手绘笔记）</title>
 <style>
-@font-face{font-family:'Ma Shan Zheng';src:url('assets/fonts/MaShanZheng-Regular.ttf') format('truetype');font-display:swap}
-@font-face{font-family:'Caveat';src:url('assets/fonts/Caveat.ttf') format('truetype');font-display:swap}
+
+
 :root{
   --paper:#f7f1e3;--paper2:#fdfaf2;--ink:#33302a;--ink-soft:#6b665c;
   --blue:#2f6fb2;--green:#3d8a5a;--orange:#d07a2d;--purple:#8a5fb0;--red:#b8453a;
@@ -135,21 +135,8 @@ footer .hand{font-size:17px}
 }
 </style>
 </head>
-<body>
-<nav style="position:relative;z-index:999;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;max-width:1180px;margin:12px auto 0;padding:10px 14px;background:#fffdf7;border:3px solid #2c2c2c;border-radius:14px 10px 16px 11px;box-shadow:4px 5px 0 rgba(44,44,44,.16);font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;font-size:13.5px;font-weight:700;">
-  <a href="https://charles-yueyue831.github.io/agentruntime/" style="color:#2c2c2c;text-decoration:none;background:#fff2b8;border:2px solid #2c2c2c;border-radius:999px;padding:4px 12px;">🏠 README 首页</a>
-  <a href="https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E8%AE%A1%E7%AE%97%E4%B8%8E%E6%89%A7%E8%A1%8C/envd%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.html" style="color:#5a3a12;text-decoration:none;background:#f5e6c8;border:2px solid #2c2c2c;border-radius:999px;padding:4px 12px;">⚙️ envd 使用指南</a>
-  <a href="https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E5%AD%98%E5%82%A8/%E6%8C%82%E8%BD%BD%E8%B7%AF%E5%BE%84%E8%A6%86%E7%9B%96.html" style="color:#1d3a52;text-decoration:none;background:#dff1ff;border:2px solid #2c2c2c;border-radius:999px;padding:4px 12px;">📦 挂载路径覆盖</a>
-  <a href="https://charles-yueyue831.github.io/agentruntime/%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%E9%BB%91%E8%AF%9D.html" style="color:#4a3b12;text-decoration:none;background:#fff2b8;border:2px solid #2c2c2c;border-radius:999px;padding:4px 12px;">📖 产品经理黑话</a>
-  <a href="https://charles-yueyue831.github.io/agentruntime/%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/%E7%94%A8%E6%88%B7%E6%97%85%E7%A8%8B%E5%9B%BE.html" style="color:#1d3a52;text-decoration:none;background:#dff1ff;border:2px solid #2c2c2c;border-radius:999px;padding:4px 12px;">🗺️ 用户旅程图</a>
-  <a href="https://charles-yueyue831.github.io/agentruntime/%E4%BA%A7%E5%93%81%E8%83%BD%E5%8A%9B/%E9%97%AE%E9%A2%98%E6%80%A7%E8%B4%A8.html" style="color:#fff;text-decoration:none;background:#2c2c2c;border:2px solid #2c2c2c;border-radius:999px;padding:4px 12px;">🧭 问题性质 · 当前</a>
-<a href="https://charles-yueyue831.github.io/agentruntime/prototype/gpu/" style="color:#2c2c2c;text-decoration:none;background:#fff;border:2px solid #2c2c2c;border-radius:999px;padding:4px 12px;">GPU 沙箱用户体验</a>
-
-<a href="https://charles-yueyue831.github.io/agentruntime/prototype/preheat/README.md" style="color:#324665;background:#f3f6fb;text-decoration:none;border-radius:5px;padding:4px 9px;">镜像预热演示</a>
-<a href="https://charles-yueyue831.github.io/agentruntime/prototype/snapshot/" style="color:#324665;background:#f3f6fb;text-decoration:none;border-radius:5px;padding:4px 9px;">模板快照原型</a>
-<a href="https://charles-yueyue831.github.io/agentruntime/prototype/snapshot/src/cases/template-snapshot/image-center/preheat.html" style="color:#324665;background:#f3f6fb;text-decoration:none;border-radius:5px;padding:4px 9px;">镜像预热原型</a>
-<a href="https://charles-yueyue831.github.io/agentruntime/prototype/k8s/" style="color:#324665;background:#f3f6fb;text-decoration:none;border-radius:5px;padding:4px 9px;">K8s 交互学习</a>
-<details style="max-width:100%;text-align:center"><summary style="cursor:pointer">AI 前沿周刊</summary><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px"><a href="https://charles-yueyue831.github.io/agentruntime/ai-news/index.html" style="margin:0 5px">周刊总览</a> <a href="https://charles-yueyue831.github.io/agentruntime/ai-news/1114-1120/dashboard.html" style="margin:0 5px">11 月 14 日至 20 日</a> <a href="https://charles-yueyue831.github.io/agentruntime/ai-news/1109-1113/dashboard.html" style="margin:0 5px">11 月 9 日至 13 日</a> <a href="https://charles-yueyue831.github.io/agentruntime/ai-news/1102-1106/dashboard.html" style="margin:0 5px">11 月 2 日至 6 日</a> <a href="https://charles-yueyue831.github.io/agentruntime/ai-news/1026-1030/dashboard.html" style="margin:0 5px">10 月 26 日至 30 日</a> <a href="https://charles-yueyue831.github.io/agentruntime/ai-news/1019-1023/dashboard.html" style="margin:0 5px">10 月 19 日至 23 日</a> <a href="https://charles-yueyue831.github.io/agentruntime/ai-news/1012-1016/dashboard.html" style="margin:0 5px">10 月 12 日至 16 日</a></div></details></nav>
+<body class="notes">
+<link rel="stylesheet" href="../reading.css"><script src="../reading.js"></script>
 <svg width="0" height="0" style="position:absolute">
   <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
 </svg>
@@ -160,7 +147,7 @@ footer .hand{font-size:17px}
     <div class="tape"></div>
     <p class="kicker">Issue Triage Field Notes</p>
     <h1>问题性质判断 · 四问归类法</h1>
-    <p class="sub">一条反馈进来，依次过四个闸口；答「否」即出局，按判据一分为二。<span class="hl">归类是排除法，不是贴标签</span>——每个「是 / 否」都要有证据。以 Agent 沙箱为演练场。</p>
+    <p class="sub">收到反馈后，依次回答四个问题。遇到「否」就停下来，根据判据在两类问题中选择。<span class="hl">每次判断都要有证据。</span>下面用 Agent 沙箱的反馈练习。</p>
     <div class="legend">
       <span>需求</span><span>Bug</span><span>体验优化</span><span>文档或提示缺失</span>
       <span>未产品化</span><span>稳定性问题</span><span>性能优化</span><span>用法问题</span>
@@ -169,7 +156,7 @@ footer .hand{font-size:17px}
 
   <section id="chainSec">
     <div class="sec-title"><span class="num">01</span><h2>四闸口 · 八出口</h2></div>
-    <p class="sec-hint"><span class="click">click!</span> 点击闸口卡高亮它的两个出口；点击出口卡查看定义、判据与处理方向。再点一次或按 Esc 复位。</p>
+    <p class="sec-hint">点击闸口卡高亮它的两个出口；点击出口卡查看定义、判据与处理方向。再点一次或按 Esc 复位。</p>
     <div class="chain-wrap" id="chainWrap">
       <svg id="wires"><g id="wireG" filter="url(#wobble)"></g></svg>
       <!-- rows injected by JS -->
@@ -179,7 +166,7 @@ footer .hand{font-size:17px}
 
   <section>
     <div class="sec-title"><span class="num">02</span><h2>Agent 沙箱 · 八场景演练</h2></div>
-    <p class="sec-hint">每条都完整走一遍四问链。「—」表示链条已出局、无需再问。<span class="click">click!</span> 点击卡片查看完整判定路径与追问话术。</p>
+    <p class="sec-hint">逐条查看判断过程。「—」表示已有结论，后续问题无需回答。点击卡片查看完整判定路径与追问话术。</p>
 
     <div class="ticket sk-br3">
       <div class="tape"></div>
@@ -199,7 +186,7 @@ footer .hand{font-size:17px}
 
   <section>
     <div class="sec-title"><span class="num">03</span><h2>判定陷阱与实战要点</h2></div>
-    <p class="sec-hint">五张便签，贴在显示器边框上的那种。</p>
+    <p class="sec-hint">以下五点可以用来复核判断。</p>
     <div class="notes" id="noteRow"></div>
   </section>
 
@@ -212,16 +199,16 @@ footer .hand{font-size:17px}
 <div class="backdrop" id="backdrop"></div>
 <div class="drawer sk-br2" id="drawer">
   <div class="tape"></div>
-  <button class="d-close" id="drawerClose">close ×</button>
+  <button class="d-close" id="drawerClose">关闭 ×</button>
   <div id="drawerBody"></div>
 </div>
 
-<div class="tweaks sk-br1">
-  <h6>Tweaks</h6>
+<details class="tweaks sk-br1">
+  <summary>显示设置</summary>
   <label><input type="checkbox" id="twWires" checked>连线显示</label>
-  <label><input type="checkbox" id="twPaper" checked>纸张纹理</label>
+  <label><input type="checkbox" id="twPaper">纸张纹理</label>
   <label><input type="checkbox" id="twWobble" checked>手绘抖动</label>
-</div>
+</details>
 
 <script>
 var GATES=[

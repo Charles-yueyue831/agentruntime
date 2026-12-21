@@ -17,7 +17,7 @@ h1{font-size:clamp(31px,3vw,40px);line-height:1.28;letter-spacing:-.02em;margin-
 @media(max-width:380px){.art{display:none}.hero h1{font-size:24px}.cta{font-size:13px;gap:10px}}
 @media print{.cta,.art,header,dialog{display:none!important}.hero{padding:0}.hero p{width:auto}}
 </style>
-<header><div><a class="brand" href="./" aria-label="Agent Runtime 首页"><svg width="29" height="29" viewBox="0 0 30 30" fill="none" stroke="#256bed" stroke-width="2"><path d="M15 2 27 9V22L15 28 3 22V9Z M3 9 15 16 27 9 M15 16V28 M9 6 21 13"/></svg>Agent Runtime</a><span>沙箱实践指南</span><button id="menu" onclick="document.querySelector('#catalog').showModal()">全部资料　⌄</button><button class="pdf" onclick="print()">打印 / 保存 PDF</button></div><i id="progress"></i></header>
+<body class="guide"><link rel="stylesheet" href="reading.css"><script src="reading.js"></script><header><div><a class="brand" href="./" aria-label="Agent Runtime 首页"><svg width="29" height="29" viewBox="0 0 30 30" fill="none" stroke="#256bed" stroke-width="2"><path d="M15 2 27 9V22L15 28 3 22V9Z M3 9 15 16 27 9 M15 16V28 M9 6 21 13"/></svg>Agent Runtime</a><span>沙箱实践指南</span><button id="menu" onclick="document.querySelector('#catalog').showModal()">全部资料　⌄</button><button class="pdf" onclick="print()">打印 / 保存 PDF</button></div><i id="progress"></i></header>
 <dialog id="catalog" aria-label="站点资料目录"><div class="row"><b>全部资料</b><button onclick="this.closest('dialog').close()" aria-label="关闭目录">×</button></div><div class="links">
 <a href="./">🏠 README 首页</a><a class="current" href="#overview">DNS 日志与网络访问 · 当前</a>
 <strong>沙箱使用指南</strong>
@@ -28,7 +28,7 @@ h1{font-size:clamp(31px,3vw,40px);line-height:1.28;letter-spacing:-.02em;margin-
 <main><select aria-label="选择章节" :value="active" @change="jump"><option v-for="(t,i) in sections" :value="i">{{t}}</option></select>
 <section id="overview"><div class="hero"><div class="eyebrow">自定义沙箱　 /　 日志与监控</div>
 <h1>采集沙箱 DNS 日志<br>并验证网络访问</h1>
-<p>域名解析成功，为什么服务仍然无法访问？将 DNS 应答和应用请求投递到日志服务（CLS），对照返回的 IP、实际连接地址和 HTTP 状态码，定位问题发生在哪一步。</p>
+<p>域名解析成功，为什么服务仍然无法访问？把 DNS 应答和应用请求日志投递到日志服务（CLS），再对照解析出的 IP、实际连接地址和 HTTP 状态码，就能逐步排查。</p>
 <div class="cta"><a href="#architecture">选择部署方式　↓</a><a href="#config">查看日志配置 →</a></div>
 <svg class="art" viewBox="0 0 310 240" aria-hidden="true"><defs>
 <linearGradient id="face"><stop stop-color="#1661d8"/><stop offset="1" stop-color="#579aff"/></linearGradient>

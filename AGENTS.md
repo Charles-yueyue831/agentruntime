@@ -171,6 +171,9 @@
 | 134 | `Agent 沙箱/治理专项/OSWorld/OSWorld产品化问题梳理.md` | OSWorld 产品化问题分类、建议和验收指标 | https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E6%B2%BB%E7%90%86%E4%B8%93%E9%A1%B9/OSWorld/OSWorld%E4%BA%A7%E5%93%81%E5%8C%96%E9%97%AE%E9%A2%98%E6%A2%B3%E7%90%86.html |
 | 135 | `dns.html` | 采集沙箱 DNS 日志并验证网络访问 | https://charles-yueyue831.github.io/agentruntime/dns.html |
 | 136 | `index.md` | 首页由 Jekyll 引入根目录 README.md，保留 DNS 指南旧章节跳转 | https://charles-yueyue831.github.io/agentruntime/ |
+| 137 | `reading.js` | 全站导航、章节定位与资料检索 | https://charles-yueyue831.github.io/agentruntime/reading.js |
+| 138 | `reading.css` | 阅读样式、响应式布局与动效 | https://charles-yueyue831.github.io/agentruntime/reading.css |
+| 139 | `_layouts/default.html` | Markdown 阅读模板 | 仅构建使用 |
 
 **访问路径生成规则**：任意新增文件，其在线访问路径 = `https://charles-yueyue831.github.io/agentruntime/` + 仓库内相对路径（空格 → `%20`，中文 → UTF-8 百分号编码）。
 

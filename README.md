@@ -1,11 +1,12 @@
 # 腾讯云 Agent Runtime（Agent 沙箱）学习资料
 
-> 仓库：`agentruntime`
-> 在线访问：[在线查看](https://charles-yueyue831.github.io/agentruntime/)
+> [GitHub 仓库](https://github.com/Charles-yueyue831/agentruntime) · [资料索引](#内容结构) · [在线阅读](https://charles-yueyue831.github.io/agentruntime/)
 
 ## 项目简介
 
-收集、整理**腾讯云 Agent Runtime（Agent 沙箱）**相关学习资料，以手绘草图（Excalidraw 风）HTML 页面讲解核心概念，帮助开发者直观理解存储挂载（`StorageMount` / `MountOption`）、沙箱内管理守护进程（envd）、实例如何覆盖 Tool 的挂载配置、存储管控边界，以及产品视角下的元概念（需求、价值、增长、组织等）、问题性质判断与用户旅程观察方法。
+这里用**腾讯云 Agent Runtime（Agent 沙箱）**的例子讲解两个常见问题。envd 如何在沙箱内执行命令？实例通过 `MountOption` 修改 `StorageMount` 的挂载路径时，哪些权限仍由 Tool 控制？
+
+产品部分介绍需求、价值、增长和组织等概念，也演示如何观察用户操作、梳理旅程和判断问题性质。
 
 ## 沙箱实践指南
 
@@ -19,7 +20,7 @@
 
 [观看体验录像与时间点导航](prototype/gpu/) · [阅读体验报告及 14 张操作截图](https://charles-yueyue831.github.io/agentruntime/prototype/gpu/体验报告.html)
 
-体验 GPU 资源购买、通过资源组名称绑定沙箱工具、设置系统盘、启动实例、暂停与释放 GPU 的完整操作流程。录像支持按时间点跳转。
+录像从购买 GPU 资源开始，演示如何按资源组名称绑定沙箱工具、设置系统盘、启动和暂停实例，最后释放 GPU。可按时间点跳到具体步骤。
 
 ## 镜像预热客户使用演示
 
@@ -51,11 +52,11 @@
 | `Agent 沙箱/治理专项/OSWorld/OSWorld产品化问题梳理.md` | OSWorld 桌面任务的九类问题、建设顺序与建议验收指标 | [阅读文档](https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E6%B2%BB%E7%90%86%E4%B8%93%E9%A1%B9/OSWorld/OSWorld%E4%BA%A7%E5%93%81%E5%8C%96%E9%97%AE%E9%A2%98%E6%A2%B3%E7%90%86.html) |
 | `ai-news/` | AI 前沿周刊总览与按日期归档的六期看板 | [浏览周刊](ai-news/index.html) |
 | `prototype/k8s/index.html` | K8s Atlas 交互学习原型：37 个知识节点、双视角解释、控制器对照、6 个场景实验与自测；自包含 HTML 源码 | [打开交互原型](https://charles-yueyue831.github.io/agentruntime/prototype/k8s/) |
-| `Agent 沙箱/计算与执行/envd 使用指南.html` | envd · 沙箱内管理守护进程（Guest Management Agent，把 SDK / 云侧管理请求转换为 Guest Linux 中的命令、进程、文件与健康检查操作） | [在线查看](https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E8%AE%A1%E7%AE%97%E4%B8%8E%E6%89%A7%E8%A1%8C/envd%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.html) |
-| `Agent 沙箱/存储/挂载路径覆盖.html` | 图解「为什么 Instance 可以覆盖 Tool 的 MountPath，却不等于绕过存储管控」（MountPath 是位置，StorageSource / ReadOnly 上限 / 路径规则才是边界） | [在线查看](https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E5%AD%98%E5%82%A8/%E6%8C%82%E8%BD%BD%E8%B7%AF%E5%BE%84%E8%A6%86%E7%9B%96.html) |
+| `Agent 沙箱/计算与执行/envd 使用指南.html` | 沙箱内的管理守护进程 envd（Guest Management Agent）如何在 Guest Linux 中执行 SDK 和云侧发来的命令、进程管理、文件操作及健康检查请求。 | [在线查看](https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E8%AE%A1%E7%AE%97%E4%B8%8E%E6%89%A7%E8%A1%8C/envd%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.html) |
+| `Agent 沙箱/存储/挂载路径覆盖.html` | Instance 可以更改 MountPath。图解 StorageSource、ReadOnly 权限上限和路径规则如何限制挂载。 | [在线查看](https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E5%AD%98%E5%82%A8/%E6%8C%82%E8%BD%BD%E8%B7%AF%E5%BE%84%E8%A6%86%E7%9B%96.html) |
 | `产品经理/产品经理黑话.html` | AI 产品经理 · 产品概念词典（67 词条：AI 产品语境、场景示例、PM 判断；11 章 + 产品判断链路 + 官方参考资料） | [在线查看](https://charles-yueyue831.github.io/agentruntime/%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86%E9%BB%91%E8%AF%9D.html) |
-| `产品经理/用户旅程图.html` | 姿势 · 流程 · 旅程图：三个观察高度（手绘笔记：三层观察台可下钻、三者对比速查、为四问归类法供证据、实操顺序与误区便签） | [在线查看](https://charles-yueyue831.github.io/agentruntime/%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/%E7%94%A8%E6%88%B7%E6%97%85%E7%A8%8B%E5%9B%BE.html) |
-| `产品能力/问题性质.html` | 问题性质判断 · 四问归类法（手绘笔记：四闸口 · 八出口，Agent 沙箱八场景演练，判定陷阱与实战要点） | [在线查看](https://charles-yueyue831.github.io/agentruntime/%E4%BA%A7%E5%93%81%E8%83%BD%E5%8A%9B/%E9%97%AE%E9%A2%98%E6%80%A7%E8%B4%A8.html) |
+| `产品经理/用户旅程图.html` | 姿势 · 流程 · 旅程图：从旅程阶段查到具体操作，对照三个层次的证据，了解四问归类法的使用顺序和常见误区 | [在线查看](https://charles-yueyue831.github.io/agentruntime/%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/%E7%94%A8%E6%88%B7%E6%97%85%E7%A8%8B%E5%9B%BE.html) |
+| `产品能力/问题性质.html` | 问题性质判断 · 四问归类法（用八个沙箱场景练习四个问题，区分八类反馈并了解常见误判） | [在线查看](https://charles-yueyue831.github.io/agentruntime/%E4%BA%A7%E5%93%81%E8%83%BD%E5%8A%9B/%E9%97%AE%E9%A2%98%E6%80%A7%E8%B4%A8.html) |
 | `prototype/gpu/` | GPU 沙箱用户体验录像、时间点导航、体验报告及 14 张操作截图 | [观看体验录像](prototype/gpu/) |
 | `prototype/preheat/` | 镜像预热客户使用演示：五个 MP4、配套 SRT 字幕与播放说明 | [查看视频](https://charles-yueyue831.github.io/agentruntime/prototype/preheat/) |
 | `prototype/snapshot/` | 模板快照交互原型、React / Tea 源码及产品能力视频演示（约 2 分 20 秒，中文 AI 配音 + 动态字幕，无背景配乐） | [观看视频演示](https://charles-yueyue831.github.io/agentruntime/prototype/snapshot/demo.mp4) · [打开原型](prototype/snapshot/?tab=template) · [视频与字幕说明](https://github.com/Charles-yueyue831/agentruntime/blob/main/prototype/snapshot/README.md) |
@@ -75,7 +76,7 @@
 **产品向（产品思维与元概念）**
 - **AI 产品经理概念词典**：67 个常用词按「AI 产品语境 / 场景示例 / PM 判断」解释，覆盖用户任务、模型与产品能力边界、验收、成本、人工介入、增长与经营
 - **用户旅程观察**：使用姿势 · 使用流程 · 用户旅程图三个观察高度，可下钻的「三层观察台」，为问题定性提供证据
-- **问题性质判断 · 四问归类法**：四闸口 · 八出口，快速判断问题性质（需求类 / 实现类 / 认知类等），配合 Agent 沙箱八场景演练
+- **问题性质判断 · 四问归类法**：依次回答四个问题，区分八类反馈（需求类 / 实现类 / 认知类等），配合 Agent 沙箱八场景演练
 
 ## 参考资料
 
