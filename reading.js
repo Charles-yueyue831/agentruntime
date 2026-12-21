@@ -75,6 +75,7 @@
   get('.logo').href=base
   get('.here').textContent=current?.[0]||document.title.split(' · ')[0]
   for(const [name,links] of Object.entries(groups)){
+    if(rel==='AGENTS.html' && ['产品方法','AI 前沿周刊'].includes(name))continue
     const col=document.createElement('div')
     col.append(document.createElement('strong'))
     col.firstChild.textContent=name
