@@ -7,19 +7,23 @@
 
 收集、整理**腾讯云 Agent Runtime（Agent 沙箱）**相关学习资料，以手绘草图（Excalidraw 风）HTML 页面讲解核心概念，帮助开发者直观理解存储挂载（`StorageMount` / `MountOption`）、沙箱内管理守护进程（envd）、实例如何覆盖 Tool 的挂载配置、存储管控边界，以及产品视角下的元概念（需求、价值、增长、组织等）、问题性质判断与用户旅程观察方法。
 
+## 沙箱实践指南
+
+[采集沙箱 DNS 日志并验证网络访问](dns.html) · [envd 使用指南](Agent%20沙箱/计算与执行/envd%20使用指南.html) · [挂载路径覆盖](Agent%20沙箱/存储/挂载路径覆盖.html)
+
 ## AI 前沿每周关键词
 
 [浏览全部六期看板](ai-news/index.html)，或直接阅读[最新一期（11 月 14 日至 20 日）](ai-news/1114-1120/dashboard.html)。各期可按日期跳转到《AI 速递》条目，查看类别对比、Agent 相关度及来源。
 
 ## GPU 沙箱用户体验
 
-[观看体验录像与时间点导航](prototype/gpu/) · [阅读体验报告及 14 张操作截图](prototype/gpu/体验报告.md)
+[观看体验录像与时间点导航](prototype/gpu/) · [阅读体验报告及 14 张操作截图](https://charles-yueyue831.github.io/agentruntime/prototype/gpu/体验报告.html)
 
 体验 GPU 资源购买、通过资源组名称绑定沙箱工具、设置系统盘、启动实例、暂停与释放 GPU 的完整操作流程。录像支持按时间点跳转。
 
 ## 镜像预热客户使用演示
 
-[查看四段视频、合集与字幕](prototype/preheat/README.md)。中文配音 + 步骤字幕，涵盖预热任务、自动预热、自动卸载和预热任务监控；合集约 4 分 13 秒。
+[查看四段视频、合集与字幕](https://charles-yueyue831.github.io/agentruntime/prototype/preheat/)。中文配音 + 步骤字幕，涵盖预热任务、自动预热、自动卸载和预热任务监控；合集约 4 分 13 秒。
 
 ## K8s 交互学习原型
 
@@ -42,8 +46,9 @@
 | 本地路径 | 内容说明 | 在线访问路径 |
 | --- | --- | --- |
 | `README.md` | 项目总览（本文件） | [在线查看](https://charles-yueyue831.github.io/agentruntime/) |
+| `dns.html` | 采集 DNS 日志，对照域名解析结果和 HTTPS 响应 | [阅读指南](dns.html) |
 | `Agent 沙箱/模板快照/E2B/e2b_template.py` | E2B Python 示例，演示构建模板、发布标签和创建沙箱 | [查看脚本](Agent%20%E6%B2%99%E7%AE%B1/%E6%A8%A1%E6%9D%BF%E5%BF%AB%E7%85%A7/E2B/e2b_template.py) |
-| `Agent 沙箱/治理专项/OSWorld/OSWorld产品化问题梳理.md` | OSWorld 桌面任务的九类问题、建设顺序与建议验收指标 | [阅读文档](Agent%20%E6%B2%99%E7%AE%B1/%E6%B2%BB%E7%90%86%E4%B8%93%E9%A1%B9/OSWorld/OSWorld%E4%BA%A7%E5%93%81%E5%8C%96%E9%97%AE%E9%A2%98%E6%A2%B3%E7%90%86.md) |
+| `Agent 沙箱/治理专项/OSWorld/OSWorld产品化问题梳理.md` | OSWorld 桌面任务的九类问题、建设顺序与建议验收指标 | [阅读文档](https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E6%B2%BB%E7%90%86%E4%B8%93%E9%A1%B9/OSWorld/OSWorld%E4%BA%A7%E5%93%81%E5%8C%96%E9%97%AE%E9%A2%98%E6%A2%B3%E7%90%86.html) |
 | `ai-news/` | AI 前沿周刊总览与按日期归档的六期看板 | [浏览周刊](ai-news/index.html) |
 | `prototype/k8s/index.html` | K8s Atlas 交互学习原型：37 个知识节点、双视角解释、控制器对照、6 个场景实验与自测；自包含 HTML 源码 | [打开交互原型](https://charles-yueyue831.github.io/agentruntime/prototype/k8s/) |
 | `Agent 沙箱/计算与执行/envd 使用指南.html` | envd · 沙箱内管理守护进程（Guest Management Agent，把 SDK / 云侧管理请求转换为 Guest Linux 中的命令、进程、文件与健康检查操作） | [在线查看](https://charles-yueyue831.github.io/agentruntime/Agent%20%E6%B2%99%E7%AE%B1/%E8%AE%A1%E7%AE%97%E4%B8%8E%E6%89%A7%E8%A1%8C/envd%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.html) |
@@ -52,12 +57,12 @@
 | `产品经理/用户旅程图.html` | 姿势 · 流程 · 旅程图：三个观察高度（手绘笔记：三层观察台可下钻、三者对比速查、为四问归类法供证据、实操顺序与误区便签） | [在线查看](https://charles-yueyue831.github.io/agentruntime/%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86/%E7%94%A8%E6%88%B7%E6%97%85%E7%A8%8B%E5%9B%BE.html) |
 | `产品能力/问题性质.html` | 问题性质判断 · 四问归类法（手绘笔记：四闸口 · 八出口，Agent 沙箱八场景演练，判定陷阱与实战要点） | [在线查看](https://charles-yueyue831.github.io/agentruntime/%E4%BA%A7%E5%93%81%E8%83%BD%E5%8A%9B/%E9%97%AE%E9%A2%98%E6%80%A7%E8%B4%A8.html) |
 | `prototype/gpu/` | GPU 沙箱用户体验录像、时间点导航、体验报告及 14 张操作截图 | [观看体验录像](prototype/gpu/) |
-| `prototype/preheat/` | 镜像预热客户使用演示：五个 MP4、配套 SRT 字幕与播放说明 | [查看视频](prototype/preheat/README.md) |
-| `prototype/snapshot/` | 模板快照交互原型、React / Tea 源码及产品能力视频演示（约 2 分 20 秒，中文 AI 配音 + 动态字幕，无背景配乐） | [观看视频演示](https://charles-yueyue831.github.io/agentruntime/prototype/snapshot/demo.mp4) · [打开原型](prototype/snapshot/?tab=template) · [视频与字幕说明](prototype/snapshot/README.md) |
+| `prototype/preheat/` | 镜像预热客户使用演示：五个 MP4、配套 SRT 字幕与播放说明 | [查看视频](https://charles-yueyue831.github.io/agentruntime/prototype/preheat/) |
+| `prototype/snapshot/` | 模板快照交互原型、React / Tea 源码及产品能力视频演示（约 2 分 20 秒，中文 AI 配音 + 动态字幕，无背景配乐） | [观看视频演示](https://charles-yueyue831.github.io/agentruntime/prototype/snapshot/demo.mp4) · [打开原型](prototype/snapshot/?tab=template) · [视频与字幕说明](https://github.com/Charles-yueyue831/agentruntime/blob/main/prototype/snapshot/README.md) |
 
 > 在线访问路径基于 GitHub Pages 站点 `https://charles-yueyue831.github.io/agentruntime/`，与仓库目录结构一一对应；路径中的空格以 `%20`、中文以 URL 编码（UTF-8）表示。
 
-> ⚠️ **给 Coding Agent 的说明**：任何 coding agent 在本项目执行任务前，必须先阅读根目录的 [`AGENTS.md`](AGENTS.md)（Agent 规范文件），其中包含强制执行规则与文件访问路径对照表，且会被主流 coding agent 自动加载。各 HTML 文档之间已通过导航条互链，并均可返回本页（README 渲染页）。
+> ⚠️ **给 Coding Agent 的说明**：任何 coding agent 在本项目执行任务前，必须先阅读根目录的 [`AGENTS.md`](https://charles-yueyue831.github.io/agentruntime/AGENTS.html)（Agent 规范文件），其中包含强制执行规则与文件访问路径对照表，且会被主流 coding agent 自动加载。各 HTML 文档之间已通过导航条互链，并均可返回本页（README 渲染页）。
 
 ## 学习主题
 

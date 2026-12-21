@@ -19,11 +19,11 @@ h1{font-size:clamp(31px,3vw,40px);line-height:1.28;letter-spacing:-.02em;margin-
 </style>
 <header><div><a class="brand" href="./" aria-label="Agent Runtime 首页"><svg width="29" height="29" viewBox="0 0 30 30" fill="none" stroke="#256bed" stroke-width="2"><path d="M15 2 27 9V22L15 28 3 22V9Z M3 9 15 16 27 9 M15 16V28 M9 6 21 13"/></svg>Agent Runtime</a><span>沙箱实践指南</span><button id="menu" onclick="document.querySelector('#catalog').showModal()">全部资料　⌄</button><button class="pdf" onclick="print()">打印 / 保存 PDF</button></div><i id="progress"></i></header>
 <dialog id="catalog" aria-label="站点资料目录"><div class="row"><b>全部资料</b><button onclick="this.closest('dialog').close()" aria-label="关闭目录">×</button></div><div class="links">
-<a href="./">🏠 README 首页</a><a class="current" href="#architecture">DNS 日志与网络访问 · 当前</a>
+<a href="./">🏠 README 首页</a><a class="current" href="#overview">DNS 日志与网络访问 · 当前</a>
 <strong>沙箱使用指南</strong>
 <a href="Agent 沙箱/计算与执行/envd 使用指南.html">使用 envd 管理沙箱进程</a><a href="Agent 沙箱/存储/挂载路径覆盖.html">覆盖存储挂载路径</a><a href="Agent 沙箱/模板快照/E2B/e2b_template.py">E2B 模板脚本</a>
 <strong>操作演示与交互原型</strong><a href="prototype/preheat/">镜像预热演示</a><a href="prototype/snapshot/">模板快照演示</a><a href="prototype/snapshot/src/cases/template-snapshot/image-center/preheat.html">镜像预热原型</a><a href="prototype/gpu/">GPU 沙箱使用演示</a><a href="prototype/gpu/体验报告.html">GPU 沙箱使用报告</a><a href="prototype/k8s/">Kubernetes 交互教程</a>
-<strong>延伸阅读</strong><a href="ai-news/index.html">AI 前沿周刊</a><a href="产品经理/产品经理黑话.html">产品术语</a><a href="产品经理/用户旅程图.html">用户旅程图</a><a href="产品能力/问题性质.html">问题分析方法</a><a href="https://github.com/Charles-yueyue831/agentruntime#readme">资料库总览 ↗</a></div></dialog>
+<strong>延伸阅读</strong><a href="Agent 沙箱/治理专项/OSWorld/OSWorld产品化问题梳理.html">OSWorld 产品化问题梳理</a><a href="ai-news/index.html">AI 前沿周刊</a><a href="产品经理/产品经理黑话.html">产品术语</a><a href="产品经理/用户旅程图.html">用户旅程图</a><a href="产品能力/问题性质.html">问题分析方法</a><a href="https://github.com/Charles-yueyue831/agentruntime#readme">资料库总览 ↗</a></div></dialog>
 <div id="app" v-cloak class="layout"><nav><b>本页目录</b><a v-for="(t,i) in sections" :href="'#'+i" :class="{active:active===i}">{{t}}</a><div class="more">相关指南</div><a href="Agent 沙箱/存储/挂载路径覆盖.html">存储挂载路径 ↗</a><a href="Agent 沙箱/计算与执行/envd 使用指南.html">envd 使用指南 ↗</a></nav>
 <main><select aria-label="选择章节" :value="active" @change="jump"><option v-for="(t,i) in sections" :value="i">{{t}}</option></select>
 <section id="overview"><div class="hero"><div class="eyebrow">自定义沙箱　 /　 日志与监控</div>
