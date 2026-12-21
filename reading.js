@@ -23,26 +23,39 @@
   const root=host.attachShadow({mode:'open'})
   root.innerHTML=`<style>
   *{box-sizing:border-box}nav{font:14px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#334155;text-align:left;letter-spacing:normal}
-  .bar{height:52px;max-width:1180px;margin:auto;display:flex;align-items:center;gap:16px;padding:0 20px}
-  a,button{font:inherit;color:inherit;text-decoration:none;border:0;background:none;cursor:pointer;border-radius:7px;padding:8px 10px;transition:background .16s,color .16s}
-  a:hover,button:hover,button[aria-expanded=true],.active{background:#eff6ff;color:#1e40af}
-  :focus-visible{outline:3px solid #60a5fa}
-  .logo{display:flex;align-items:center;gap:9px;color:#0f172a;font-size:16px;font-weight:750;padding-left:0;white-space:nowrap}
-  .here{font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;border-left:1px solid #cbd5e1;padding-left:16px}
-  .menu{margin-left:auto;color:#1e40af;font-weight:650;white-space:nowrap}
-  .toc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32%}
-  .panel{position:absolute;inset:52px 0 auto;background:white;border-block:1px solid #e2e8f0;box-shadow:0 15px 28px #0f172a12;max-height:calc(90dvh - 52px);overflow:auto;overscroll-behavior:contain}
-  .panel:not([hidden]){animation:open .18s ease-out}
-  @keyframes open{from{opacity:0;transform:translateY(-6px)}}
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:1180px;margin:auto;padding:18px 10px 24px;gap:14px}
-  .grid a,.chapters a{display:block}
-  strong{display:block;color:#64748b;font-size:13px;padding:7px 10px;margin-bottom:6px;border-bottom:1px solid #e2e8f0}
-  [aria-current=page]{background:#172554!important;color:white!important}
-  .chapters{max-width:800px;margin:auto;padding:12px}
-  i{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#1e40af;transform:scaleX(0);transform-origin:left}
-  @media(max-width:760px){.grid{grid-template-columns:1fr 1fr;gap:8px}.bar{gap:4px;padding:0 10px}.logo span{display:none}.here{padding-left:10px}.toc{max-width:26%}a,button{padding:9px 6px}}
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-  </style><nav aria-label="学习资料"><div class="bar"><a class="logo" aria-label="README 首页"><svg width="26" height="28" viewBox="0 0 26 28" fill="none" stroke="#1e40af" stroke-width="2" stroke-linejoin="round"><path d="M13 2 24 8v12l-11 6-11-6V8Z" fill="#eff6ff"/><path d="m2 8 11 6 11-6M13 14v12M8 5l11 6v6"/></svg><span>Agent Runtime</span></a><span class="here"></span><button class="menu" aria-controls="all" aria-expanded="false">全部资料 ⌄</button><button hidden class="toc" aria-controls="sections" aria-expanded="false" aria-label="本页章节">本页章节 ⌄</button></div><div class="panel" id="all" hidden><div class="grid"></div></div><div class="panel" id="sections" hidden><div class="chapters"></div></div><i></i></nav>`
+  .bar{height:54px;display:flex;align-items:center;gap:18px;padding:0 24px}
+  a,button,input{font:inherit;color:inherit;text-decoration:none;border:0;background:none;border-radius:6px;padding:8px 10px}
+  button,a{cursor:pointer;transition:background .16s,color .16s}
+  a:hover,button:hover,.active{background:#edf4ff;color:#164dae}
+  :focus-visible{outline:3px solid #60a5fa;outline-offset:-2px}
+  .logo{display:flex;align-items:center;gap:10px;color:#10264a;font-size:17px;font-weight:750;padding-left:0;white-space:nowrap;min-width:188px}
+  .here{font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;border-left:1px solid #cfdbec;padding-left:18px}
+  .menu{margin-left:auto;color:#174ca4;font-weight:600;white-space:nowrap;background:#eff6ff}
+  .toc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:28%;color:#345079}
+  .panel{position:fixed;background:white;border:1px solid #d7e4f7;box-shadow:0 14px 32px #0e33621c;overflow:auto;overscroll-behavior:contain}
+  #all{inset:54px auto 0 0;width:min(326px,90vw);padding:0 14px 16px}
+  .dock #all{width:232px;box-shadow:none;border-width:1px 1px 0 0}
+  nav:not(.dock):has(#all:not([hidden])):before{content:"";position:fixed;inset:54px 0 0;background:#10264a42;pointer-events:auto}
+  #sections{inset:56px 16px auto auto;border-radius:10px;width:min(380px,calc(100vw - 32px));max-height:74dvh}
+  .search{position:sticky;top:0;padding:16px 0 10px;background:#fff;z-index:1}
+  input{width:100%;border:1px solid #c9d9ec;background:#f7faff}
+  .grid a,.chapters a{display:block;margin:2px 0;line-height:1.5}
+  .grid [hidden]{display:none}
+  .grid div+div{border-top:1px solid #e4ecf7;margin-top:12px;padding-top:6px}
+  strong{display:block;color:#526b8d;font-size:13px;padding:10px 10px 5px}
+  [aria-current=page]{background:#163c79!important;color:white!important}
+  .chapters{padding:12px}
+  .active{box-shadow:inset 3px 0 #2469db;font-weight:600}
+  i{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#2469db;transform:scaleX(0);transform-origin:left}
+  @media(max-width:760px){.bar{gap:4px;padding:0 10px}.logo{min-width:0}.logo span{display:none}.here{padding-left:10px}.toc{max-width:26%}a,button{padding:9px 6px}}
+  @media(prefers-reduced-motion:no-preference){
+    #all:not([hidden]){animation:slide .22s ease-out}
+    #sections:not([hidden]){animation:drop .16s ease-out}
+    @keyframes slide{from{opacity:.4;transform:translateX(-32px)}}
+    @keyframes drop{from{opacity:.4;transform:translateY(-8px)}}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style><nav aria-label="学习资料"><div class="bar"><a class="logo" aria-label="README 首页"><svg width="26" height="28" viewBox="0 0 26 28" fill="none" stroke="#1e40af" stroke-width="2" stroke-linejoin="round"><path d="M13 2 24 8v12l-11 6-11-6V8Z" fill="#eff6ff"/><path d="m2 8 11 6 11-6M13 14v12M8 5l11 6v6"/></svg><span>Agent Runtime</span></a><span class="here"></span><button class="menu" aria-controls="all" aria-expanded="false">全部资料 ⌄</button><button hidden class="toc" aria-controls="sections" aria-expanded="false" aria-label="本页章节">本页章节 ⌄</button></div><div class="panel" id="all" hidden><div class="search"><input type="search" placeholder="查找页面" aria-label="查找页面"></div><div class="grid"></div><p role="status" hidden>没有匹配的页面</p></div><div class="panel" id="sections" hidden><div class="chapters"></div></div><i></i></nav>`
   const get=s=>root.querySelector(s)
   if(!document.querySelector('link[rel~="icon"]')){
     const icon=document.createElement('link')
@@ -66,31 +79,83 @@
     }
     get('.grid').append(col)
   }
-  let opened
+  const all=get('#all'),menu=get('.menu'),search=get('input')
+  const wide=matchMedia('(min-width:1280px)')
+  const canDock=document.body.matches('.reader,.notes,.movie,.journal')
+  let opened,docked=false
+
+  function filter(){
+    const term=search.value.toLowerCase().trim()
+    for(const group of get('.grid').children){
+      for(const a of group.querySelectorAll('a')){
+        const text=group.firstChild.textContent+a.textContent+decodeURI(a.pathname)
+        a.hidden=!text.toLowerCase().includes(term)
+      }
+      group.hidden=!group.querySelector('a:not([hidden])')
+    }
+    get('[role=status]').hidden=!!get('.grid div:not([hidden])')
+    all.scrollTop=0
+  }
+  search.oninput=filter
+  search.onkeydown=e=>{
+    if(e.key==='Enter')get('.grid a:not([hidden])')?.click()
+  }
+  function reveal(panel){
+    const selected=panel.querySelector('.active,a[aria-current]')
+    panel.scrollTop=0
+    if(selected&&selected.offsetTop+selected.offsetHeight>panel.clientHeight)
+      panel.scrollTop=Math.max(0,selected.offsetTop-panel.clientHeight/2)
+  }
   function close(){
     if(!opened)return
     get('#'+opened.getAttribute('aria-controls')).hidden=true
     opened.setAttribute('aria-expanded','false')
     opened=null
+    get('nav').classList.remove('overlay')
   }
+  function dock(show){
+    close()
+    docked=show
+    document.body.classList.toggle('review-rail',show)
+    get('nav').classList.toggle('dock',show)
+    menu.textContent=show?'收起目录':'全部资料'
+    menu.setAttribute('aria-expanded',String(show))
+    all.hidden=!show
+    if(show)reveal(all)
+  }
+  wide.onchange=()=>dock(wide.matches&&canDock)
+  dock(wide.matches&&canDock)
   root.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+    if(btn===menu&&canDock&&wide.matches){dock(!docked);return}
     const toggle=opened!==btn
     close()
-    if(toggle){
-      opened=btn
-      btn.setAttribute('aria-expanded','true')
-      const panel=get('#'+btn.getAttribute('aria-controls'))
-      panel.hidden=false
-      const selected=panel.querySelector('.active,a[aria-current]')
-      if(btn.matches(':focus-visible'))(selected||panel.querySelector('a'))?.focus({preventScroll:true})
-      panel.scrollTop=selected?Math.max(0,selected.offsetTop-panel.clientHeight/2):0
-    }
+    if(!toggle)return
+    opened=btn
+    btn.setAttribute('aria-expanded','true')
+    const panel=get('#'+btn.getAttribute('aria-controls'))
+    panel.hidden=false
+    if(panel===all)get('nav').classList.add('overlay')
+    reveal(panel)
+    if(btn.matches(':focus-visible'))(panel===all?search:panel.querySelector('.active,a'))?.focus({preventScroll:true})
   })
-  root.addEventListener('click',e=>{if(e.target.closest('a'))close()})
-  for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{if(e.target!==host)close()})
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened){opened.focus();close()}})
+  root.addEventListener('click',e=>{if(e.target.closest('a')||e.target===get('nav'))close()})
+  for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{
+    if(e.target!==host)close()
+  })
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&opened){e.stopImmediatePropagation();opened.focus();close()}
+  },true)
   document.addEventListener('DOMContentLoaded',()=>{
     if(!rel) setupIndex()
+    setupZoom()
+    const pulse=new MutationObserver(records=>{
+      if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
+      for(const {target} of records){
+        target.classList.remove('rv-flash')
+        requestAnimationFrame(()=>requestAnimationFrame(()=>target.classList.add('rv-flash')))
+      }
+    })
+    document.querySelectorAll('.rv-response').forEach(el=>pulse.observe(el,{childList:true}))
     if(rel==='prototype/gpu/')get('.here').textContent='GPU 沙箱录像'
     if(rel==='dns.html'){
       const printBtn=document.createElement('button')
@@ -127,11 +192,22 @@
       const watcher=new MutationObserver(enhance)
       document.querySelectorAll('#stepRow,#stageRow,#postureRow').forEach(row=>watcher.observe(row,{childList:true}))
       let origin
+      drawer.setAttribute('role','dialog')
+      drawer.setAttribute('aria-modal','true')
+      drawer.setAttribute('aria-label','查看判断依据')
+      drawer.addEventListener('keydown',e=>{
+        if(e.key==='Tab'){e.preventDefault();drawer.querySelector('button').focus()}
+      })
       drawer.inert=true
       new MutationObserver(()=>{
         const open=drawer.classList.contains('open')
         drawer.inert=!open
-        if(open){origin=document.activeElement;drawer.querySelector('button').focus({preventScroll:true})}
+        document.body.classList.toggle('review-modal',open)
+        if(open){
+          origin=document.activeElement
+          drawer.scrollTop=0
+          drawer.querySelector('button').focus({preventScroll:true})
+        }
         else origin?.focus({preventScroll:true})
       }).observe(drawer,{attributes:true,attributeFilter:['class']})
     }
@@ -149,6 +225,19 @@
     })
     toc.hidden=links.length<2
     const line=get('i')
+    if(!rel){
+      const shortcuts=document.createElement('div')
+      shortcuts.className='review-shortcuts'
+      for(const [label,key] of [['查询资料','内容结构'],['沙箱实践','沙箱实践指南'],['操作录像','GPU 沙箱用户体验'],['K8s 实验','K8s 交互学习原型']]){
+        const h=heads.find(h=>h.textContent.includes(key))
+        if(!h)continue
+        const jump=document.createElement('a')
+        jump.textContent=label
+        jump.href='#'+encodeURIComponent(h.id)
+        shortcuts.append(jump)
+      }
+      document.querySelector('.paper h1')?.after(shortcuts)
+    }
     let previous=-2,waiting=false
     function update(){
       waiting=false
@@ -156,7 +245,9 @@
       line.style.transform='scaleX('+(distance>0?Math.max(0,Math.min(1,scrollY/distance)):0)+')'
       const index=heads.findLastIndex(h=>h.offsetWidth&&(h.getBoundingClientRect().top<150||scrollY>=distance-2))
       if(index===previous)return
+      links[previous]?.removeAttribute('aria-current')
       links[previous]?.classList.remove('active')
+      links[index]?.setAttribute('aria-current','location')
       links[index]?.classList.add('active')
       previous=index
       toc.textContent=(links[index]?.textContent||'本页章节')+' ⌄'
@@ -166,6 +257,62 @@
     new ResizeObserver(schedule).observe(document.body)
     update()
   })
+  function setupZoom(){
+    const visuals=document.querySelectorAll('.journal .block svg[viewBox],.reader .paper img,.reader .paper td a[href$=".png"]')
+    if(!visuals.length)return
+    const dialog=document.createElement('dialog')
+    dialog.className='rv-zoom'
+    dialog.setAttribute('aria-labelledby','zoom-title')
+    dialog.innerHTML='<div class="rv-tools"><strong id="zoom-title"></strong><button aria-label="缩小">−</button><button aria-label="适应窗口">适应窗口</button><button aria-label="放大">＋</button><button>关闭</button></div><div class="viewport" tabindex="0"></div>'
+    document.body.append(dialog)
+    const box=dialog.querySelector('.viewport')
+    const [minus,reset,plus,exit]=dialog.querySelectorAll('button')
+    let trigger,size
+    function scale(pixels){
+      const min=box.clientWidth-28
+      size=Math.max(min,Math.min(3*Math.max(min,600),pixels))
+      box.firstChild.style.width=size+'px'
+      minus.disabled=size<=min
+      plus.disabled=size>=3*Math.max(min,600)
+    }
+    minus.onclick=()=>scale(size/1.3)
+    reset.onclick=()=>scale(0)
+    plus.onclick=()=>scale(size*1.3)
+    exit.onclick=()=>dialog.close()
+    dialog.onclose=()=>{box.replaceChildren();trigger.focus({preventScroll:true})}
+    dialog.onclick=e=>{
+      const r=dialog.getBoundingClientRect()
+      if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close()
+    }
+    for(const visual of visuals){
+      const file=visual.matches('a')
+      const name=visual.closest('tr')?.cells[1]?.textContent||visual.getAttribute('alt')||visual.parentElement.querySelector('h2,h3')?.textContent||'查看图表'
+      const button=document.createElement('button')
+      button.className='zoom-chart'
+      button.textContent=file?'预览':visual.matches('img')?'放大图片':'放大图表'
+      button.setAttribute('aria-label',button.textContent+' · '+name)
+      if(visual.matches('svg')){
+        visual.setAttribute('aria-label',name)
+        visual.setAttribute('role','img')
+      }
+      const anchor=visual.closest('a')||visual
+      anchor.after(button)
+      button.onclick=()=>{
+        trigger=button
+        dialog.querySelector('strong').textContent=name
+        const preview=file?new Image():visual.cloneNode(true)
+        if(file){
+          preview.alt=name
+          preview.onerror=()=>{if(box.contains(preview))box.textContent='图片加载失败，请关闭预览后使用原图链接。'}
+          preview.src=visual.href
+        }
+        box.replaceChildren(preview)
+        dialog.showModal()
+        scale(0)
+        box.scrollTo(0,0)
+      }
+    }
+  }
   function setupIndex(){
     const table=document.querySelector('.paper table')
     if(!table)return

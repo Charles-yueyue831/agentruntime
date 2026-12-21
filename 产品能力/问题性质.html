@@ -157,6 +157,7 @@ footer .hand{font-size:17px}
   <section id="chainSec">
     <div class="sec-title"><span class="num">01</span><h2>四闸口 · 八出口</h2></div>
     <p class="sec-hint">点击闸口卡高亮它的两个出口；点击出口卡查看定义、判据与处理方向。再点一次或按 Esc 复位。</p>
+    <div class="rv-response" role="status" id="gateResult">选择一个问题，查看对应的两种判断结果。</div>
     <div class="chain-wrap" id="chainWrap">
       <svg id="wires"><g id="wireG" filter="url(#wobble)"></g></svg>
       <!-- rows injected by JS -->
@@ -292,7 +293,7 @@ var chainRows=document.getElementById('chainRows');
 GATES.forEach(function(g,gi){
   var row=document.createElement('div');row.className='chain-row';
   var gate=document.createElement('div');
-  gate.className='gate '+g.cls+' '+brs[gi%3];gate.dataset.gate=gi;
+  gate.setAttribute('aria-pressed','false');gate.className='gate '+g.cls+' '+brs[gi%3];gate.dataset.gate=gi;
   gate.innerHTML='<div class="g-num">'+g.num+'</div><h3>'+g.q+'</h3><div class="g-judge">'+g.judge+'</div>';
   row.appendChild(gate);
   g.exits.forEach(function(e,ei){
@@ -361,6 +362,9 @@ function drawWires(){
 /* selection */
 function selectGate(gi){
   selectedGate=(selectedGate===gi)?-1:gi;
+  const group=GATES[selectedGate];
+  document.getElementById('gateResult').textContent=group?group.q+'  '+group.exits.map(item=>item.key).join(' / ')+'。选择结果查看判据。':'选择一个问题，查看对应的两种判断结果。';
+  chainRows.querySelectorAll('.gate').forEach((gate,i)=>gate.setAttribute('aria-pressed',i===selectedGate));
   chainRows.querySelectorAll('.gate,.exit').forEach(function(el){
     el.classList.remove('sel','dim');
     if(selectedGate===-1)return;
@@ -408,7 +412,7 @@ scGrid.addEventListener('click',function(ev){
 document.getElementById('drawerClose').addEventListener('click',closeDrawer);
 backdrop.addEventListener('click',closeDrawer);
 document.addEventListener('keydown',function(ev){
-  if(ev.key==='Escape'){closeDrawer();if(selectedGate!==-1)selectGate(selectedGate);}
+  if(ev.key==='Escape'){if(drawer.classList.contains('open'))closeDrawer();else if(selectedGate!==-1)selectGate(selectedGate);}
 });
 
 /* tweaks */

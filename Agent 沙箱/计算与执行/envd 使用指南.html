@@ -858,6 +858,7 @@
   const core=[...document.querySelectorAll('[data-detail="core"]')];
 
   function apply(mode){
+    buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
     buttons.forEach(b=>b.classList.toggle('active', b.dataset.mode===mode));
     if(mode==='all'){
       [...deep,...core].forEach(x=>x.classList.remove('is-hidden'));
@@ -870,6 +871,31 @@
     }
   }
   buttons.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.mode)));
+  apply('all')
+  const flow=document.querySelector('#flow .flow')
+  const steps=[...flow.querySelectorAll('.step')]
+  const bar=document.createElement('div')
+  bar.className='rv-tools'
+  bar.innerHTML='<button type="button">上一步</button><output></output><button type="button">下一步</button>'
+  flow.before(bar)
+  const [prev,next]=bar.querySelectorAll('button')
+  let position=0
+  function show(i){
+    position=i
+    steps.forEach((step,k)=>step.setAttribute('aria-pressed',k===i))
+    prev.disabled=i===0
+    next.disabled=i===steps.length-1
+    bar.querySelector('output').textContent=(i+1)+' / '+steps.length+'　'+steps[i].querySelector('strong').textContent+' · '+steps[i].querySelector('small').textContent
+  }
+  steps.forEach((step,k)=>{
+    step.tabIndex=0
+    step.setAttribute('role','button')
+    step.onclick=()=>show(k)
+    step.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();show(k)}}
+  })
+  prev.onclick=()=>show(position-1)
+  next.onclick=()=>show(position+1)
+  show(0)
 })();
 </script>
 </body>

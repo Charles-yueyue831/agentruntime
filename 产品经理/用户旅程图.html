@@ -181,7 +181,9 @@ footer .hand{font-family:var(--hand);font-size:17px}
         <span class="b-label">宏观 · 用户旅程图</span>
         <p class="b-desc">阶段 × 目标 × 行为 × 触点 × 情绪 × 痛点 × <b>角色</b> × <b>机会点</b> × <b>责任人</b>——回答「客户在哪段爽、哪段痛、谁来改」</p>
         <div class="stages" id="stageRow"></div>
-        <svg class="emo-svg" id="emoSvg" viewBox="0 0 1000 64" preserveAspectRatio="none"><g id="emoG" filter="url(#wobble)"></g></svg>
+        <div class="rv-response" role="status" id="stageResult"></div>
+        <div class="rv-tools"><a href="#stepRow">查看步骤</a><a href="#postureRow" id="evidenceLink">查看操作记录</a></div>
+        <svg class="emo-svg" role="img" aria-label="各阶段的情绪变化，具体趋势见对应阶段" id="emoSvg" viewBox="0 0 1000 64" preserveAspectRatio="none"><g id="emoG" filter="url(#wobble)"></g></svg>
         <div class="lanes" id="laneGrid"></div>
         <p class="b-desc" style="margin-top:10px">黄色 = 按语音备忘录补全的三层：<b>涉及角色 / 机会点 / 责任人</b>。旅程图的终态不是一张图，而是一张分工表——痛点 → 机会点 → 责任人，链条不能断。</p>
       </div>
@@ -313,7 +315,11 @@ function renderStages(){
     d.className='stage '+brs[i%3]+(i===selStage?' on':'')+(s.pain?' pain':'');
     var emoTxt=s.emo>0?'情绪 ↑':(s.emo<0?'情绪 ↓↓':'情绪 →');
     d.innerHTML='<h4>'+s.name+(s.pain?'<span class="pain-dot"></span>':'')+'</h4><div class="s-emo">'+emoTxt+'</div>';
-    d.addEventListener('click',function(){selStage=i;autoStep();renderAll();});
+    d.setAttribute('aria-pressed',i===selStage);
+    d.addEventListener('click',function(){
+      selStage=i;autoStep();renderAll();
+      stageRow.children[i].focus({preventScroll:true});
+    });
     stageRow.appendChild(d);
   });
   renderEmo();
@@ -329,7 +335,7 @@ function renderEmo(){
   pts.forEach(function(p,i){
     var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
     c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);
-    c.setAttribute('r',STAGES[i].pain?6:4);
+    c.setAttribute('r',i===selStage?8:4);if(i===selStage){c.setAttribute('stroke','#10264a');c.setAttribute('stroke-width',2);}
     c.setAttribute('fill',STAGES[i].pain?'#b8453a':'#2f6fb2');
     g.appendChild(c);
     if(STAGES[i].pain){
@@ -354,7 +360,13 @@ function renderSteps(){
     d.className='step '+brs[i%3]+(key===selStep?' on':'')+(has?'':' no-p');
     d.innerHTML=(has?'<span class="has-p">'+POSTURES[key].length+' 条姿势</span>':'')+
       '<div class="st-n">step '+(i+1)+'</div><h5>'+st+'</h5>';
-    if(has){d.addEventListener('click',function(){selStep=key;renderAll();});}
+    if(has){
+      d.setAttribute('aria-pressed',key===selStep);
+      d.addEventListener('click',function(){
+        selStep=key;renderSteps();renderPostures();renderCrumbs();showResult();
+        stepRow.querySelector('.on').focus({preventScroll:true});
+      });
+    }
     stepRow.appendChild(d);
     if(i<flow.length-1){
       var a=document.createElement('div');a.className='arr-cell';a.textContent='→';
@@ -464,7 +476,15 @@ document.getElementById('twWobble').addEventListener('change',function(e){
   if(e.target.checked){g.setAttribute('filter','url(#wobble)');}else{g.removeAttribute('filter');}
 });
 
-function renderAll(){renderStages();renderSteps();renderPostures();renderCrumbs();renderLanes();}
+function showResult(){
+  const stage=STAGES[selStage];
+  const count=(POSTURES[selStep]||[]).length;
+  const step=selStep?stage.flow[Number(selStep.split(':')[1])]:'';
+  const result=document.getElementById('stageResult');
+  result.textContent=stage.name+' · '+stage.painTxt+'。'+(count?step+'有 '+count+' 条操作记录。':'这个阶段还没有操作记录。');
+  document.getElementById('evidenceLink').hidden=!count;
+}
+function renderAll(){renderStages();renderSteps();renderPostures();renderCrumbs();renderLanes();showResult();}
 renderAll();
 </script>
 </body>

@@ -151,7 +151,13 @@ button{
 
   <section class="section">
     <h2>① Instance 可以覆盖 Tool 的 MountPath</h2>
-    <div class="flow">
+    <div class="rv-tools" role="group" aria-label="选择实例挂载条件" id="mountChoice">
+      <button type="button" aria-pressed="true">更改挂载路径</button>
+      <button type="button" aria-pressed="false">更换存储来源</button>
+      <button type="button" aria-pressed="false">放宽只读权限</button>
+    </div>
+    <div id="mountResult" class="rv-response" role="status">允许修改路径。实例沿用同一份 CFS，并把访问权限收紧为只读。最终路径仍需通过平台校验。</div>
+    <div class="flow" id="mountFlow">
       <div class="card blue">
         <div class="tag">Tool · StorageMount</div>
         <div class="code">Name = data
@@ -162,7 +168,7 @@ MountPath = /mnt/assets
 ReadOnly = false</div>
         <p><b>/mnt/assets</b> 是默认本地挂载位置。</p>
       </div>
-      <div class="arrow">→<small>Instance 覆盖</small></div>
+      <div class="arrow"><small>Instance 覆盖</small></div>
       <div class="card green">
         <div class="tag">Instance · MountOption</div>
         <div class="code">Name = data
@@ -346,5 +352,28 @@ Instance 管：
   </div>
 
 </div>
+<script>
+(()=>{
+  const flow=document.querySelector('#mountFlow')
+  const result=document.querySelector('#mountResult')
+  const buttons=document.querySelectorAll('#mountChoice button')
+  const fields=[...flow.querySelectorAll('.code,.card p,.arrow')]
+  const original=fields.map(el=>el.innerHTML)
+  const cases=[
+    [result.textContent,original],
+    ['不允许更换存储来源。实例只能引用 Tool 中已有的 StorageMount.Name。',[
+      original[0],original[1],'不能更换','Name = data\nStorageSource = 另一份 CFS','如需访问另一份 CFS，先在 Tool 中配置对应的存储来源。']],
+    ['不允许把只读放宽为可写。这个示例将 Tool 的初始权限设为只读。',[
+      'Name = data\nCFS = cfs-123\nPath = /datasets\nMountPath = /mnt/assets\nReadOnly = true','Tool 仅允许读取。','不能放宽','Name = data\nReadOnly = false','实例不能取得写入权限。']]
+  ]
+  buttons.forEach((button,i)=>button.onclick=()=>{
+    buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
+    result.textContent=cases[i][0]
+    fields.forEach((el,k)=>el.innerHTML=cases[i][1][k])
+    flow.classList.toggle('rv-blocked',i!==0)
+    result.classList.toggle('rv-blocked',i!==0)
+  })
+})()
+</script>
 </body>
 </html>
