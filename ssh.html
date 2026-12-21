@@ -10,13 +10,28 @@
 .route{display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;background:#eff6ff;color:#164186;padding:20px 10px;gap:10px;border-radius:8px;margin:22px 0}
 .route span{text-align:center;font-size:13px}.route b{display:block;font-size:16px}
 @media(max-width:680px){.route{flex-direction:column}.route i{transform:rotate(90deg)}}
+#modes{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+#modes button{font:inherit;font-weight:600;background:white;border:1px solid #bccde3;border-radius:6px;padding:8px 14px;color:#164186;cursor:pointer}
+#modes button[aria-pressed=true]{color:white;background:#164186;border-color:#164186}
+.case{padding:1px 18px 8px;background:#f3f7fd;border-radius:8px;margin-bottom:16px}
+.case pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.compare{overflow:auto}.compare table{min-width:610px}
+@media print{#modes{display:none}.case[hidden]{display:block}.case{break-inside:avoid}}
 </style></head>
 <body class="reader"><script src="reading.js"></script>
 <main class="paper">
 <h1>SSH 远程登录沙箱实例</h1>
-<p>在 macOS 或 Linux 终端中，通过 WebSocket 网关登录广州地域的常驻沙箱。下面沿用示例镜像的配置，要求实例已启用 SSH，且网关能通过 <code>8022</code> 端口的 <code>/ssh</code> 路径转发 SSH 流量。只提供 HTTP 服务的基础镜像不能直接使用本例。</p>
+<p><strong>四种示例都能登录，包括没有 envd 的 plain。</strong> 它们使用广州地域的自定义沙箱工具和已启用 SSH 的镜像。登录走独立的 WebSocket 通道，envd 负责的管理服务不参与这条连接。</p>
+<p>先确认实例的 <code>8022</code> 端口在 <code>/ssh</code> 路径提供 SSH 流量转发。只提供 HTTP 服务的基础镜像无法直接使用下面的登录命令。</p>
 <div class="route"><span><b>本机终端</b>OpenSSH 和 Python 代理</span><i aria-hidden="true">→</i><span><b>广州 WebSocket 网关</b>校验实例 Token</span><i aria-hidden="true">→</i><span><b>沙箱实例</b>以 sandbox 用户登录</span></div>
-<h2 id="prepare">1. 准备本机环境</h2>
+<h2 id="compare">四种场景怎么选</h2>
+<p>先看谁是 PID 1，再看 envd 从哪里加载。箭头从父进程指向子进程，表中只列业务和 envd 进程。点击场景名可查看对应的登录命令。</p>
+<div class="compare"><table><thead><tr><th>场景</th><th>从 PID 1 开始的进程关系</th><th>envd 可执行文件</th></tr></thead><tbody><tr><td><a href="#mounted">只读挂载 · mounted</a></td><td>python3 → envd</td><td><code>/opt/ags-envd/envd</code></td></tr>
+<tr><td><a href="#pid1">envd 主进程 · pid1</a></td><td>envd → python3</td><td><code>/usr/bin/envd</code></td></tr>
+<tr><td><a href="#child">envd 子进程 · child</a></td><td>python3 → envd</td><td><code>/usr/bin/envd</code></td></tr>
+<tr><td><a href="#plain">无 envd · plain</a></td><td>python3</td><td><code>无</code></td></tr>
+</tbody></table></div>
+<p>2026 年 12 月 8 日的广州实例记录中，mounted 和 child 的 envd PID 都是 7，而前一天基础镜像中都是 2。子进程编号会变化，判断时请看父进程和文件路径。</p><h2 id="prepare">1. 准备本机环境</h2>
 <p>准备 Bash、OpenSSH、unzip 和 Python 3.11 或更新版本。下载包包含登录脚本、WebSocket 代理和配置模板。解压后，在独立的 Python 环境中安装依赖。</p>
 <a class="zip" href="sandbox-ssh.zip" download>下载 SSH 登录包（ZIP）</a>
 <pre><code>unzip sandbox-ssh.zip
@@ -26,19 +41,97 @@ source .venv/bin/activate
 python3 -m pip install 'websockets==17.0.1'</code></pre>
 <h2 id="config">2. 指定实例和密钥</h2>
 <p>打开 <code>instances.json</code>，只修改要用的那一项。以下以 <code>mounted</code> 为例。四个名称对应不同的 <a href="Agent%20沙箱/计算与执行/envd%20使用指南.html">envd 部署方式</a>，登录流程相同。</p>
-<ul><li><code>mounted</code> 只读挂载，<code>pid1</code> 主进程，<code>child</code> 子进程，<code>plain</code> 未运行 envd。</li>
-<li>将 <code>INSTANCE_ID</code> 替换为目标实例 ID。请使用实例 ID，别填工具 ID。</li>
+<ul><li>将 <code>INSTANCE_ID</code> 替换为目标实例 ID。请使用实例 ID，别填工具 ID。</li>
 <li>向实例管理员核实 SSH 主机公钥。保留 <code>ssh-ed25519</code> 和一个空格，将 <code>HOST_PUBLIC_KEY</code> 替换为公钥的 Base64 部分，不带备注。该公钥用来确认连到的实例身份。</li></ul>
 <p>将下面的路径换成自己的私钥路径。对应的用户公钥必须已获实例内 <code>sandbox</code> 账户授权。私钥留在本机，配置文件中无需填写私钥或 Token。</p>
 <pre><code>export AGS_SSH_KEY="$HOME/.ssh/id_ed25519"</code></pre>
-<h2 id="login">3. 登录并验证身份</h2>
-<p>在同一终端运行以下命令。若配置的是其他条目，将 <code>mounted</code> 换成对应名称。脚本会读取已有的 <code>AGS_SSH_TOKEN</code>，下面先清除旧值，再按提示输入目标实例的 Token，输入时不会回显。</p>
-<pre><code>unset AGS_SSH_TOKEN
+<h2 id="login">3. 按场景登录并检查</h2>
+<p>选择与 <code>instances.json</code> 一致的条目。名称只决定连接哪个实例，不会改变部署方式。下面先清除旧 Token，再按提示输入目标实例的 Token，输入时不会回显。</p>
+<p>四个示例的 <code>id -un</code> 和 <code>pwd</code> 应分别返回 <code>sandbox</code> 和 <code>/home/sandbox</code>。检查结束后输入 <code>exit</code> 返回本机。</p>
+<div hidden id="picker"><div id="modes" role="group" aria-label="选择登录场景"><button type="button" aria-controls="mounted">mounted</button><button type="button" aria-controls="pid1">pid1</button><button type="button" aria-controls="child">child</button><button type="button" aria-controls="plain">plain</button></div></div><section class="case" id="mounted"><h3>只读挂载 · mounted</h3>
+<p>工具通过 StorageMounts 挂载只读镜像卷。Python 作为 PID 1，从卷中启动 envd。</p>
+<strong>在本机终端登录</strong><pre><code>unset AGS_SSH_TOKEN
 bash login.sh --persistent mounted</code></pre>
-<p>登录后，在沙箱终端执行以下命令。</p>
-<pre><code>id -un
-pwd</code></pre>
-<p>示例实例应分别返回 <code>sandbox</code> 和 <code>/home/sandbox</code>。检查完毕后输入 <code>exit</code> 返回本机。</p>
+<strong>在沙箱内检查</strong><pre><code>id -un
+pwd
+ps -p 1 -C envd -o pid,ppid,comm,args
+for pid in $(pgrep -x envd); do
+  readlink &quot;/proc/$pid/exe&quot;
+done
+curl -i http://127.0.0.1:8080/status
+curl -i http://127.0.0.1:49983/health</code></pre>
+<p><strong>预期结果</strong>　python3 → envd。envd 路径为 <code>/opt/ags-envd/envd</code>。envd 的 PPID 为 1。确认 readonly_mount 为 true、builtin 为 false，且 envd_healthy 为 true。</p></section>
+<section class="case" id="pid1"><h3>envd 主进程 · pid1</h3>
+<p>业务镜像内置 envd。入口脚本先在后台启动 Python，再用 exec 让 envd 接替它成为 PID 1。</p>
+<strong>在本机终端登录</strong><pre><code>unset AGS_SSH_TOKEN
+bash login.sh --persistent pid1</code></pre>
+<strong>在沙箱内检查</strong><pre><code>id -un
+pwd
+ps -p 1 -C envd -o pid,ppid,comm,args
+for pid in $(pgrep -x envd); do
+  readlink &quot;/proc/$pid/exe&quot;
+done
+curl -i http://127.0.0.1:8080/status
+curl -i http://127.0.0.1:49983/health</code></pre>
+<p><strong>预期结果</strong>　envd → python3。envd 路径为 <code>/usr/bin/envd</code>。确认 pid1 为 envd、app_ppid 为 1，且 envd_healthy 为 true。</p></section>
+<section class="case" id="child"><h3>envd 子进程 · child</h3>
+<p>业务镜像内置 envd。Python 作为 PID 1，启动镜像中的 envd 子进程。</p>
+<strong>在本机终端登录</strong><pre><code>unset AGS_SSH_TOKEN
+bash login.sh --persistent child</code></pre>
+<strong>在沙箱内检查</strong><pre><code>id -un
+pwd
+ps -p 1 -C envd -o pid,ppid,comm,args
+for pid in $(pgrep -x envd); do
+  readlink &quot;/proc/$pid/exe&quot;
+done
+curl -i http://127.0.0.1:8080/status
+curl -i http://127.0.0.1:49983/health</code></pre>
+<p><strong>预期结果</strong>　python3 → envd。envd 路径为 <code>/usr/bin/envd</code>。确认 pid1 为 python3、app_pid 为 1、envd_healthy 为 true。用 ps 核对 envd 的 PPID 为 1，再用文件路径与 mounted 区分。</p></section>
+<section class="case" id="plain"><h3>无 envd · plain</h3>
+<p>镜像不含 envd，工具也未挂载 envd 卷。Python 作为 PID 1 提供业务服务，就绪探针访问 8080/health。SSH 版镜像另有独立的 SSH 服务。</p>
+<strong>在本机终端登录</strong><pre><code>unset AGS_SSH_TOKEN
+bash login.sh --persistent plain</code></pre>
+<strong>在沙箱内检查</strong><pre><code>id -un
+pwd
+ps -p 1 -C envd -o pid,ppid,comm,args
+for pid in $(pgrep -x envd); do
+  readlink &quot;/proc/$pid/exe&quot;
+done
+curl -i http://127.0.0.1:8080/status
+curl -i http://127.0.0.1:8080/health</code></pre>
+<p><strong>预期结果</strong>　python3。查找 envd 路径的循环应无输出。envd_pids 应为空。再核对 builtin 和 mounted_binary 均为 false。此场景无需访问 49983，缺少 envd 是预期结果。</p></section>
+
+<h2 id="status">4. 如何判断业务检查结果</h2>
+<p>示例业务的 <code>8080/status</code> 在条件满足时返回 HTTP 200，否则返回 503。两种响应都带检查字段。登录成功只说明 SSH 通道可用，还要单独检查业务和管理服务。</p>
+<ul><li><strong>pid1 和 child</strong> 都要求 <code>envd_pids</code> 非空，且 <code>49983/health</code> 返回 2xx。仅凭 200 无法区分两者，请核对 PID 1。</li>
+<li><strong>mounted</strong> 还要求 <code>/opt/ags-envd</code> 为只读挂载，且 <code>/usr/bin/envd</code> 处没有普通文件。</li>
+<li><strong>plain</strong> 只检查 <code>envd_pids</code> 为空。要确认镜像和挂载路径都没有 envd，还要检查两个文件标志。此处 <code>8080/health</code> 检查的是业务服务。</li></ul>
+<p>以上字段来自这四个示例的业务程序。其他镜像请按自身的健康检查接口核对。如果当前用户无权读取 <code>/proc</code> 下的链接，不能仅凭路径无输出判断 envd 缺失。</p>
+<script>
+const choices=[...document.querySelectorAll('#modes button')]
+function showCase(id){
+  for(const button of choices){
+    const key=button.getAttribute('aria-controls')
+    button.setAttribute('aria-pressed',String(key===id))
+    document.getElementById(key).hidden=key!==id
+  }
+}
+function followCase(){
+  const id=location.hash.slice(1)
+  if(!choices.some(b=>b.getAttribute('aria-controls')===id))return
+  showCase(id)
+  document.getElementById('modes').scrollIntoView()
+}
+for(const b of choices)b.onclick=()=>{
+  const id=b.getAttribute('aria-controls')
+  showCase(id)
+  history.replaceState(null,'','#'+id)
+}
+document.getElementById('picker').hidden=false
+showCase('mounted')
+window.addEventListener('hashchange',followCase)
+window.addEventListener('load',followCase)
+</script>
 <h2 id="errors">连接失败时检查什么</h2>
 <ul><li><strong>HTTP 401 或 403</strong>　401 时核对 Token 是否过期或属于其他实例。403 时核对访问授权。</li>
 <li><strong>HTTP 404、502 或 503</strong>　先检查实例 ID、地域和运行状态，再确认 8022 端口的 WebSocket 服务与后端 SSH 服务已就绪。</li>
